@@ -144,7 +144,6 @@ end $$;
 create or replace function app.validate_content(p_kind text, p_body jsonb) returns jsonb
 language plpgsql immutable set search_path = '' as $$
 declare r jsonb := '[]'::jsonb;
-  procedure_ok boolean;
 begin
   if p_kind = 'landingpage' then
     if coalesce(p_body->>'headline','') = '' then r := r || '["Ueberschrift fehlt"]'::jsonb; end if;
@@ -163,6 +162,10 @@ begin
     if coalesce(p_body->>'tracking_code','') = '' then r := r || '["QR-Trackingcode nicht zugeordnet"]'::jsonb; end if;
     if coalesce(p_body#>>'{legal,responsible}','') = '' then
       r := r || '["Verantwortliche Stelle (V.i.S.d.P.) fehlt"]'::jsonb; end if;
+  end if;
+  -- Offene Platzhalter aus Vorlagen
+  if p_body::text ~* '\[[^]]*(ergänzen|bestätigen|ergaenzen|bestaetigen)\]' then
+    r := r || '["Offene Platzhalter [..] muessen ersetzt werden"]'::jsonb;
   end if;
   -- Verbotene, ungepruefte Versprechen (Pilot: keine Ertrags-/Preisgarantie)
   if p_body::text ~* '(garantiert|garantie|100 ?% ?(ertrag|rendite)|kostenlos[e]? ?anlage)' then
@@ -718,7 +721,10 @@ begin
                 from public.company_profiles p where p.company_id = j.company_id order by version desc limit 1),
     'campaign', (select jsonb_build_object('name', ca.name, 'objective', ca.objective, 'audience', ca.audience, 'briefing', ca.briefing)
                 from public.campaigns ca where ca.id = j.campaign_id),
-    'features', (select jsonb_object_agg(f.feature_key, f.enabled) from public.company_features f where f.company_id = j.company_id)
+    'features', (select jsonb_object_agg(f.feature_key, f.enabled) from public.company_features f where f.company_id = j.company_id),
+    'current_body', (select cv.body from public.content_assets a join public.content_versions cv on cv.id = a.active_version_id
+                     where a.organization_id = j.organization_id and a.company_id = j.company_id
+                       and a.id = (case when j.input ? 'asset_id' then (j.input->>'asset_id')::uuid end))
   ) into v_ctx;
   return jsonb_build_object('id', j.id, 'kind', j.kind, 'input', j.input, 'attempt', j.attempts,
     'lease_token', j.lease_token, 'company_id', j.company_id, 'organization_id', j.organization_id,
@@ -747,10 +753,11 @@ begin
   select * into v_res from public.budget_reservations where job_id = j.id for update;
   if v_cost > 0 then
     insert into public.cost_events (organization_id, company_id, campaign_id, reservation_id, job_id, provider,
-      provider_usage_key, category, amount_micros, state, description)
+      provider_usage_key, category, amount_micros, state, description, original_amount, original_currency, fx_rate, fx_source)
     values (j.organization_id, j.company_id, j.campaign_id, v_res.id, j.id, coalesce(p_usage->>'provider','unknown'),
       coalesce(p_usage->>'request_id', 'job:' || j.id::text || ':' || j.attempts), 'ai', v_cost, 'accrued',
-      'KI-Auftrag ' || j.kind || ' (' || coalesce(p_usage->>'model','?') || ')')
+      'KI-Auftrag ' || j.kind || ' (' || coalesce(p_usage->>'model','?') || ', geschaetzt aus Tokenverbrauch)',
+      (p_usage->>'original_amount')::numeric, p_usage->>'original_currency', (p_usage->>'fx_rate')::numeric, p_usage->>'fx_source')
     on conflict (company_id, provider, provider_usage_key) do nothing;
   end if;
   update public.budget_reservations set state = 'settled', reconciled_at = now(), provider_reference = p_usage->>'request_id'
