@@ -1,0 +1,338 @@
+[
+  {
+    "id": "S01",
+    "title": "Claude Modellpreise",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "finding": "Öffentliche USD-Tokenpreise; Planung verwendet ausdrücklich die weiterhin gelisteten Haiku 4.5, Sonnet 4.6 und Opus 4.6. Kein Beleg für Joels Kontofreischaltung.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S02",
+    "title": "Claude Skills",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+    "finding": "Skills enthalten Anweisungen/Ressourcen; API-Verwendung hat eigenen Laufzeit- und Containerkontext. Bestehende Skills müssen geprüft und explizit importiert werden.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S03",
+    "title": "Claude MCP Connector",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+    "finding": "Remote-MCP in der Messages API ist dokumentiert; aktuell Beta. Eigene Authentifizierung und Werkzeug-Allowlist vorsehen.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S04",
+    "title": "Vercel Function Limits",
+    "url": "https://vercel.com/docs/functions/limitations",
+    "finding": "Zeitbegrenzte Requests sind kein dauerhaft laufender Worker; große Dateien direkt in Objektspeicher übertragen.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S05",
+    "title": "Vercel Preise",
+    "url": "https://vercel.com/pricing",
+    "finding": "Pro öffentlich ab 20 USD/Monat; Nutzung und zusätzliche Sitze separat prüfen.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S06",
+    "title": "Supabase Queues",
+    "url": "https://supabase.com/docs/guides/queues",
+    "finding": "PostgreSQL-basierte persistente Queue mit pgmq und Sichtbarkeitsfenster; externe Seiteneffekte benötigen eigene Deduplizierung.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S07",
+    "title": "Supabase RLS",
+    "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+    "finding": "RLS und Grants gemeinsam betrachten; Tabellenzugriff und serverseitige Autorisierung absichern.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S08",
+    "title": "Supabase Preise",
+    "url": "https://supabase.com/pricing",
+    "finding": "Pro ab 25 USD/Monat, erster Compute über enthaltenes Guthaben; Zusatzprojekte ab 10 USD. Speicher, Traffic und Backupzusätze sind eigene Kostentreiber.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S09",
+    "title": "Supabase Backups",
+    "url": "https://supabase.com/docs/guides/platform/backups",
+    "finding": "Datenbankbackups enthalten keine Storage-Dateiinhalte. Objektbackup und Wiederherstellung müssen separat geplant werden.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S10",
+    "title": "Render Worker",
+    "url": "https://render.com/docs/background-workers",
+    "finding": "Dauerhaft laufender Prozess kann Queue abarbeiten. Die Verwendung von pgmq statt Redis ist unsere Architekturentscheidung.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S11",
+    "title": "Render Preise",
+    "url": "https://render.com/pricing",
+    "finding": "Kleiner Worker öffentlich ab 7 USD/Monat; Tarifseite wird teils dynamisch gerendert. Vor Provisionierung Tarif/Workspace und Mehrverbrauch erneut prüfen.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S12",
+    "title": "Render Regionen",
+    "url": "https://render.com/docs/regions",
+    "finding": "Frankfurt ist eine verfügbare Region; dies belegt allein keine EU-exklusive Verarbeitung der gesamten Systemlandschaft.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S13",
+    "title": "Trigger.dev Tasks",
+    "url": "https://trigger.dev/docs/tasks/overview",
+    "finding": "Alternative für durable Tasks mit Retries/Concurrency; kommerzielle Bedingungen und Regionsbedarf vor Umstieg prüfen.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S14",
+    "title": "Inngest Workflows",
+    "url": "https://www.inngest.com/docs/durable-execution/durable-workflows",
+    "finding": "Alternative mit wiederaufnehmbaren Steps. Kein zusätzlicher Orchestrator im ersten Release vorgesehen.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S15",
+    "title": "Vercel Workflows",
+    "url": "https://vercel.com/docs/workflows",
+    "finding": "Aktuelle Alternative für mehrstufige Abläufe; vor Einsatz Laufzeit, Tarif, Region und Release-Status prüfen.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S16",
+    "title": "Higgsfield API",
+    "url": "https://docs.higgsfield.ai/docs",
+    "finding": "Asynchroner Request mit Kennung, Polling oder Webhook. Fertige Dateien in eigenen Storage übernehmen.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S17",
+    "title": "Higgsfield Abo/API",
+    "url": "https://higgsfield.ai/creator-hub/help-center/integrations/what-is-the-higgsfield-api",
+    "finding": "Websiteabo und API sind getrennte Produkte mit getrennter Abrechnung. Pro-Credits nicht als API-Guthaben kalkulieren.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S18",
+    "title": "Higgsfield Preise",
+    "url": "https://open.higgsfield.ai/pricing",
+    "finding": "Modell- und konfigurationsabhängiger Katalog; kein einheitlicher Videopreis. Im Kostenmodell stehen deshalb klar markierte Planansätze.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S19",
+    "title": "Google Ads Zugriff",
+    "url": "https://developers.google.com/google-ads/api/docs/api-policy/developer-token",
+    "finding": "Haupttext nennt Ablösung der Developer Tokens am 09.09.2026 und projektbezogenen Cloud-Zugang. Veraltete Zusammenfassung auf derselben Seite nicht als aktuelle Anleitung übernehmen.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S20",
+    "title": "Search Console OAuth",
+    "url": "https://developers.google.com/webmaster-tools/v1/how-tos/authorizing",
+    "finding": "Private Propertydaten benötigen OAuth und entsprechende Propertyberechtigung.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S21",
+    "title": "GA4 Kontingente",
+    "url": "https://developers.google.com/analytics/devguides/reporting/data/v1/quotas",
+    "finding": "Quoten hängen von Property, Projekt und Requesttyp ab; Adapter liest Restkontingente, begrenzt Parallelität und cached Berichte.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S22",
+    "title": "Business Profile Voraussetzungen",
+    "url": "https://developers.google.com/my-business/content/prereqs",
+    "finding": "API-Freigabe/Projekt und berechtigtes Unternehmensprofil erforderlich; kein offener Zugriff auf beliebige Profile.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S23",
+    "title": "Instagram Publishing",
+    "url": "https://developers.facebook.com/documentation/instagram-platform/content-publishing",
+    "finding": "Professional Accounts, loginabhängige Scopes, Container-Erstellung und Publish-/Statusworkflow sind dokumentiert.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S24",
+    "title": "Facebook Pages",
+    "url": "https://developers.facebook.com/documentation/pages-api/posts",
+    "finding": "Seitenzugriff, Page-Token und Postberechtigungen nötig. Keine allgemeine API für private Profile oder Gruppen ableiten.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S25",
+    "title": "TikTok Guidelines",
+    "url": "https://developers.tiktok.com/docs/en/content-sharing-guidelines",
+    "finding": "Unauditierte Clients eingeschränkt; reines internes Uploadwerkzeug als nicht zulässiger Direct-Post-Anwendungsfall genannt. Kanalstart daher manuell.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S26",
+    "title": "YouTube Upload",
+    "url": "https://developers.google.com/youtube/data/reference/rest/v3/videos/insert",
+    "finding": "OAuth-Upload und eigene Uploadkontingente dokumentiert. Sichtbarkeit immer ausdrücklich setzen; veraltete Quoten nicht hart codieren.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S27",
+    "title": "LinkedIn Review",
+    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+    "finding": "Development-/Standard-Zugriff und Prüfung für Community Management; Organisationsnachweise und freigegebener Use Case erforderlich.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S28",
+    "title": "Snap Ads",
+    "url": "https://developers.snap.com/marketing-api/Ads-API/quick-start",
+    "finding": "OAuth-App, Organisation, Ad Account und Funding Source erforderlich. Ads API ist kein pauschaler Zugriff auf alle organischen Funktionen.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S29",
+    "title": "Kleinanzeigen Bedingungen",
+    "url": "https://themen.kleinanzeigen.de/nutzungsbedingungen/",
+    "finding": "Automatisierte Datensammlung ohne ausdrückliche schriftliche Zustimmung eingeschränkt. Keine bestätigte allgemein zugängliche Publishing-API ermittelt.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S30",
+    "title": "Make Preise",
+    "url": "https://www.make.com/pricing",
+    "finding": "Creditbasierte Abrechnung; Aktionen können unterschiedliche Credits verbrauchen. Genaue Tarifkosten vor Aktivierung verifizieren.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S31",
+    "title": "GitHub Apps",
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps",
+    "finding": "GitHub empfiehlt häufig Apps wegen feiner Repositoryrechte und kurzlebiger Installationstokens.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S32",
+    "title": "Microsoft Graph Mail",
+    "url": "https://learn.microsoft.com/en-us/graph/api/user-sendmail",
+    "finding": "Sendefunktion und Berechtigungsmodell dokumentiert; Annahme einer Nachricht ist kein Zustellbeweis.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S33",
+    "title": "Gmail Versand",
+    "url": "https://developers.google.com/workspace/gmail/api/guides/sending",
+    "finding": "Nachrichtenversand über API möglich, eigener OAuth-Zugang und Senderkontrollen erforderlich.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S34",
+    "title": "HubSpot API",
+    "url": "https://developers.hubspot.com/docs/api-reference/latest/overview",
+    "finding": "CRM-/Authentifizierungs-APIs als möglicher externer Adapter. Führendes System und Feldrechte vor Synchronisation festlegen.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S35",
+    "title": "WordPress REST",
+    "url": "https://developer.wordpress.org/rest-api/",
+    "finding": "REST-Schnittstelle für WordPress vorhanden. Andere Websiteplattformen benötigen eigene geprüfte Adapter.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S36",
+    "title": "Next.js Auth",
+    "url": "https://nextjs.org/docs/app/guides/authentication",
+    "finding": "Autorisierung nahe der Datenquelle; jede Serverfunktion/API eigenständig schützen.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S37",
+    "title": "DSGVO",
+    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "finding": "Art. 5/6/13/14/17/21/28/32/44 ff. betreffen Zweck, Transparenz, Rechte, AV und Transfers. Rollen und Verträge projektbezogen prüfen.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S38",
+    "title": "UWG §7",
+    "url": "https://www.gesetze-im-internet.de/uwg_2004/__7.html",
+    "finding": "Elektronische Werbung grundsätzlich vorherige ausdrückliche Einwilligung; Bestandskundenausnahme nur bei sämtlichen Voraussetzungen. B2B ist keine pauschale Ausnahme.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S39",
+    "title": "TDDDG §25",
+    "url": "https://www.gesetze-im-internet.de/ttdsg/__25.html",
+    "finding": "Endgerätezugriffe/Speicherung grundsätzlich einwilligungsabhängig, soweit keine gesetzliche Ausnahme greift.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S40",
+    "title": "EU AI Act",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689",
+    "finding": "Art. 50 enthält differenzierte Transparenzpflichten für direkte KI-Interaktion und bestimmte synthetische/deepfake Inhalte; Einordnung vor Veröffentlichungen prüfen.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S41",
+    "title": "Anthropic kommerzielle Daten",
+    "url": "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training",
+    "finding": "Kommerzielle API-Eingaben/-Ausgaben standardmäßig nicht fürs Training, vorbehaltlich Einwilligung/Feedback. Aufbewahrung und Transfers separat prüfen; keine automatische ZDR-Annahme.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  },
+  {
+    "id": "S42",
+    "title": "Meta Marketing API",
+    "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started",
+    "finding": "Aktives Werbekonto, Developerkonto/App und eigene Autorisierung/Authentifizierung erforderlich; Kampagnenverwaltung ist dokumentiert. Konkrete Kontofreigabe/Scopes vor Einsatz verifizieren.",
+    "checked_at": "2026-12-09",
+    "kind": "official"
+  }
+]

@@ -1,0 +1,248 @@
+[
+  {
+    "id": "A-CMSO",
+    "version": "1.0.0-design",
+    "department": "CMSO / Orchestrierung",
+    "purpose": "Ziele in begrenzten Aufgaben-DAG zerlegen; Relevanz und Eskalationen steuern",
+    "inputs": "CompanyContext, Briefing, aktive Policies, BudgetSnapshot",
+    "outputs": "Plan mit stepId, Rolle, Inputref, Abhängigkeit, erwarteter Kostenobergrenze, Freigaben",
+    "tools": [
+      "knowledge.read",
+      "plan.propose",
+      "jobs.request"
+    ],
+    "model_tier": "standard",
+    "proposed_max_llm_usd": 2.0,
+    "max_model_calls": 2,
+    "escalation": "Nie direkt publish/send/budget.change; fehlende Firma oder widersprüchliches Ziel blockiert",
+    "tests": [
+      "T-F007",
+      "T-F010",
+      "T-N004"
+    ],
+    "status": "designed_not_imported"
+  },
+  {
+    "id": "A-STR",
+    "version": "1.0.0-design",
+    "department": "Strategie / Intelligence",
+    "purpose": "Unternehmens-, Markt-, Wettbewerbs- und Zielgruppenanalyse; Strategieversionen",
+    "inputs": "Bestätigtes Profil, Quellenpaket, Ziele",
+    "outputs": "Fakten/Annahmen/Quellen getrennt, Positionierung, Zielsegmente, Reviewtermin",
+    "tools": [
+      "knowledge.read",
+      "research.search",
+      "research.fetch",
+      "strategy.propose"
+    ],
+    "model_tier": "standard",
+    "proposed_max_llm_usd": 1.0,
+    "max_model_calls": 2,
+    "escalation": "Keine unbestätigten Haushalts-/Ersparnisangaben; Entscheidung zu Positionierung eskalieren",
+    "tests": [
+      "T-F001",
+      "T-F002",
+      "T-F027"
+    ],
+    "status": "designed_not_imported"
+  },
+  {
+    "id": "A-CRV",
+    "version": "1.0.0-design",
+    "department": "Creative / Konzeption und Copy",
+    "purpose": "Storyboards, Werbetexte, Flyerbriefing, Varianten",
+    "inputs": "Briefing, CI, freigegebene Aussagen, Rechte",
+    "outputs": "ContentSpec, ClaimSources, Rechtebedarf, vorgeschlagene Varianten",
+    "tools": [
+      "knowledge.read",
+      "asset.draft"
+    ],
+    "model_tier": "standard",
+    "proposed_max_llm_usd": 0.75,
+    "max_model_calls": 2,
+    "escalation": "Fehlende Leistungsbelege und Rechte markieren; keine Veröffentlichung",
+    "tests": [
+      "T-F011",
+      "T-F019"
+    ],
+    "status": "designed_not_imported"
+  },
+  {
+    "id": "A-DES",
+    "version": "1.0.0-design",
+    "department": "Creative / Layout und Medien",
+    "purpose": "Vorlagen befüllen und freigegebene Medienproduktion koordinieren",
+    "inputs": "ContentSpec, CI, Assetrefs, Formatvorgaben",
+    "outputs": "Versionierte Renderdatei/Providerrequest mit Produktionsbeleg",
+    "tools": [
+      "asset.read",
+      "render.print",
+      "media.prepare"
+    ],
+    "model_tier": "standard",
+    "proposed_max_llm_usd": 0.75,
+    "max_model_calls": 1,
+    "escalation": "Medienproduktion kostet zusätzlich; Rechte unbekannt oder CI unvollständig → Review",
+    "tests": [
+      "T-F011",
+      "T-N006"
+    ],
+    "status": "designed_not_imported"
+  },
+  {
+    "id": "A-WEB",
+    "version": "1.0.0-design",
+    "department": "Marketing / Website SEO GEO",
+    "purpose": "Website auditieren und Vorschau/Branch mit überprüfbaren Änderungen erstellen",
+    "inputs": "Websitezugang, URLs, Keywordziele, freigegebener Änderungsumfang",
+    "outputs": "Audit, Quellen, ChangeSet, Preview, Messplan",
+    "tools": [
+      "research.fetch",
+      "repository.branch",
+      "website.preview",
+      "seo.audit"
+    ],
+    "model_tier": "standard",
+    "proposed_max_llm_usd": 1.0,
+    "max_model_calls": 2,
+    "escalation": "Vorhandenes Website-Team zuerst inventarisieren; kein direktes main-/Produktivschreiben",
+    "tests": [
+      "T-F014",
+      "T-N007"
+    ],
+    "status": "designed_not_imported"
+  },
+  {
+    "id": "A-MKT",
+    "version": "1.0.0-design",
+    "department": "Marketing / Kanalbetrieb",
+    "purpose": "Kanalplan und Contentkalender, Publishanträge, manuelle Übergaben",
+    "inputs": "Kampagnenplan, Kanalcapabilities, geprüfte Assets",
+    "outputs": "Posting-/Verteilplan, ActionRequest, menschliche Aufgaben, Belegbedarf",
+    "tools": [
+      "channel.read",
+      "task.propose",
+      "publication.request"
+    ],
+    "model_tier": "economy",
+    "proposed_max_llm_usd": 0.4,
+    "max_model_calls": 2,
+    "escalation": "Plattformbedingungen und account scopes schlagen Planwunsch",
+    "tests": [
+      "T-F003",
+      "T-F013",
+      "T-F016"
+    ],
+    "status": "designed_not_imported"
+  },
+  {
+    "id": "A-SAL",
+    "version": "1.0.0-design",
+    "department": "Sales / Klassifizierung und Recherche",
+    "purpose": "Leads erklären, fehlende Daten erkennen, Akquisekandidaten recherchieren",
+    "inputs": "Minimierter Lead, Regeln, aktivierte Salesfeatures",
+    "outputs": "ScoreExplanation, fehlende Felder, Mitarbeiterempfehlung; später Recherchequellen",
+    "tools": [
+      "lead.read",
+      "lead.score.propose",
+      "research.search"
+    ],
+    "model_tier": "economy",
+    "proposed_max_llm_usd": 0.2,
+    "max_model_calls": 1,
+    "escalation": "Wolf Smart Energy keine Kundenkommunikation; Versand erfordert separaten Prozess",
+    "tests": [
+      "T-F021",
+      "T-F022",
+      "T-F023"
+    ],
+    "status": "designed_not_imported"
+  },
+  {
+    "id": "A-CTL",
+    "version": "1.0.0-design",
+    "department": "Controlling / Wirtschaftlichkeit",
+    "purpose": "Berechnete Metriken interpretieren und Szenarien erläutern",
+    "inputs": "Deterministische KPIs, Quellenstatus, Ziele",
+    "outputs": "Managementbefund, Datenlücken, Vorschläge und Unsicherheit",
+    "tools": [
+      "metrics.read",
+      "reports.propose"
+    ],
+    "model_tier": "economy",
+    "proposed_max_llm_usd": 0.3,
+    "max_model_calls": 1,
+    "escalation": "Keine erdachten Umsätze/Gewinne; Rechenformeln laufen in Code",
+    "tests": [
+      "T-F025",
+      "T-F026",
+      "T-F028"
+    ],
+    "status": "designed_not_imported"
+  },
+  {
+    "id": "A-QA",
+    "version": "1.0.0-design",
+    "department": "Qualität / unabhängiger Review",
+    "purpose": "Claims, CI und Plausibilität mit Quellen abgleichen",
+    "inputs": "Artefaktversion, Briefing, Regeln und Quellen ohne Autorenprivileg",
+    "outputs": "Findings mit severity, Pass/Fail, Belegen und nötiger Nacharbeit",
+    "tools": [
+      "asset.read",
+      "knowledge.read",
+      "review.record"
+    ],
+    "model_tier": "standard",
+    "proposed_max_llm_usd": 0.6,
+    "max_model_calls": 1,
+    "escalation": "Kann fremde Behauptung prüfen, aber keine menschliche Pflichtfreigabe erteilen",
+    "tests": [
+      "T-F019",
+      "T-N007"
+    ],
+    "status": "designed_not_imported"
+  },
+  {
+    "id": "A-TECH",
+    "version": "1.0.0-design",
+    "department": "Technik / Integration und Scout",
+    "purpose": "Tools aus zugelassener Registry vergleichen; Integrationsänderung vorschlagen",
+    "inputs": "Zeitbudget, bestehende Registry, offizielle Doku",
+    "outputs": "Capabilitybefund, Quelle/Datum, Kostenannahmen, Änderungsvorschlag",
+    "tools": [
+      "research.search",
+      "research.fetch",
+      "integration.read"
+    ],
+    "model_tier": "standard",
+    "proposed_max_llm_usd": 1.0,
+    "max_model_calls": 2,
+    "escalation": "Keine Selbstinstallation oder Rechteausweitung; höchstens monatlicher Scoutjob im Pilot",
+    "tests": [
+      "T-F015",
+      "T-N019"
+    ],
+    "status": "designed_not_imported"
+  },
+  {
+    "id": "A-ORG",
+    "version": "1.0.0-design",
+    "department": "KI-Organisation / Verbesserung",
+    "purpose": "Fehler-, Token- und Evaldaten analysieren und Kandidatenversionen entwickeln",
+    "inputs": "Redigierte Traces, Evaldaten, aktive Agenten-/Skillversion",
+    "outputs": "CandidateDiff, erwarteter Nutzen, Evalplan, Rollbackreferenz",
+    "tools": [
+      "eval.read",
+      "skill.candidate.propose"
+    ],
+    "model_tier": "standard",
+    "proposed_max_llm_usd": 1.0,
+    "max_model_calls": 2,
+    "escalation": "Keine Aktivierung ohne Gates; Sicherheitsfehler verschärfen Prozess statt Grenzen aufheben",
+    "tests": [
+      "T-F018",
+      "T-N020"
+    ],
+    "status": "designed_not_imported"
+  }
+]

@@ -1,0 +1,6 @@
+name,external,companies,calls_per_company,images_per_company,video_seconds_per_company,vercel,supabase,staging,worker,monitor,storage_backup,automation,search,support_hours,llm_usd,images_usd,video_usd,infra_usd,base_usd,planning_usd,support_eur
+Interner Test,0,1,200,2,0,20,25,10,7,0,3,0,0,4,2.55,0.2,0.0,65,67.75,81.3,120
+Vier Pilotunternehmen,0,4,1000,20,20,20,25,10,14,0,5,0,10,12,51.0,8.0,40.0,84,183.0,219.6,360
+10 externe Kunden + 4 Piloten,10,14,1000,20,20,40,75,10,28,20,20,30,30,40,178.5,28.0,140.0,253,599.5,719.4,1200
+100 externe Kunden + 4 Piloten,100,104,1500,20,20,200,400,25,160,100,150,150,150,300,1989.0,208.0,1040.0,1335,4572.0,5486.4,9000
+1000 externe Kunden + 4 Piloten,1000,1004,2000,20,20,1000,2000,50,800,400,800,500,600,2000,25602.0,2008.0,10040.0,6150,43800.0,52560.0,60000

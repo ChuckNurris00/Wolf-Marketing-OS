@@ -1,0 +1,6422 @@
+openapi: 3.1.0
+info:
+  title: Marketing & Sales OS – Vertragsbaseline
+  version: 1.0.0
+  description: Entwurf mit strengen Kern- und Facheingabeschemas, kein laufender Server.
+    Dynamische Kanalconfig wird zusätzlich gegen die referenzierte Kanaldefinition
+    geprüft; keine Produktivfreigabe daraus ableiten.
+servers:
+- url: https://marketing-os.example.invalid
+  description: Platzhalter, kein Deployment
+security:
+- userAuth: []
+paths:
+  /api/v1/companies:
+    get:
+      operationId: listAuthorizedCompanies
+      summary: listAuthorizedCompanies
+      x-required-scope: company.read
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/organizations/{organizationId}/companies:
+    post:
+      operationId: createCompany
+      summary: createCompany
+      x-required-scope: organization.manage
+      parameters:
+      - name: organizationId
+        in: path
+        required: true
+        schema: &id001
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Company'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompanyInput'
+  /api/v1/companies/{companyId}:
+    get:
+      operationId: getCompany
+      summary: getCompany
+      x-required-scope: company.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Company'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/companies/{companyId}/campaigns:
+    get:
+      operationId: listCampaigns
+      summary: listCampaigns
+      x-required-scope: campaign.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CampaignPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createCampaign
+      summary: createCampaign
+      x-required-scope: campaign.write
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CampaignInput'
+  /api/v1/companies/{companyId}/campaigns/{campaignId}:
+    get:
+      operationId: getCampaign
+      summary: getCampaign
+      x-required-scope: campaign.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: campaignId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    patch:
+      operationId: updateCampaign
+      summary: updateCampaign
+      x-required-scope: campaign.write
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: campaignId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Aktuelle row_version als ETag; fehlend 428, veraltet 412.
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CampaignInput'
+  /api/v1/companies/{companyId}/commands:
+    post:
+      operationId: submitCommand
+      summary: submitCommand
+      x-required-scope: job.create
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '202':
+          description: Persistiert; Bearbeitung asynchron
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommandInput'
+  /api/v1/companies/{companyId}/jobs:
+    get:
+      operationId: listJobs
+      summary: listJobs
+      x-required-scope: job.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/companies/{companyId}/jobs/{jobId}:
+    get:
+      operationId: getJob
+      summary: getJob
+      x-required-scope: job.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: jobId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/companies/{companyId}/jobs/{jobId}/control:
+    post:
+      operationId: controlJob
+      summary: controlJob
+      x-required-scope: job.control
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: jobId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Aktuelle row_version als ETag; fehlend 428, veraltet 412.
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobControl'
+  /api/v1/companies/{companyId}/approvals:
+    get:
+      operationId: listApprovals
+      summary: listApprovals
+      x-required-scope: approval.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/companies/{companyId}/approvals/{approvalId}/decision:
+    post:
+      operationId: decideApproval
+      summary: decideApproval
+      x-required-scope: approval.decide
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: approvalId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Aktuelle row_version als ETag; fehlend 428, veraltet 412.
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Approval'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApprovalDecision'
+  /api/v1/companies/{companyId}/budgets:
+    post:
+      operationId: createBudget
+      summary: createBudget
+      x-required-scope: budget.manage
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BudgetInput'
+    get:
+      operationId: listBudgets
+      summary: listBudgets
+      x-required-scope: budget.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BudgetPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/companies/{companyId}/budgets/{budgetId}:
+    patch:
+      operationId: changeBudget
+      summary: changeBudget
+      x-required-scope: budget.manage
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: budgetId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Aktuelle row_version als ETag; fehlend 428, veraltet 412.
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BudgetInput'
+  /api/v1/companies/{companyId}/uploads:
+    post:
+      operationId: requestUpload
+      summary: requestUpload
+      x-required-scope: asset.write
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadSession'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadInput'
+  /api/v1/companies/{companyId}/uploads/{sessionId}/complete:
+    post:
+      operationId: finalizeUpload
+      summary: finalizeUpload
+      x-required-scope: asset.write
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: sessionId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '202':
+          description: Persistiert; Bearbeitung asynchron
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadCompleteInput'
+  /api/v1/companies/{companyId}/leads:
+    get:
+      operationId: listLeads
+      summary: listLeads
+      x-required-scope: lead.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeadPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/companies/{companyId}/leads/{leadId}:
+    get:
+      operationId: getLead
+      summary: getLead
+      x-required-scope: lead.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: leadId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lead'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    patch:
+      operationId: updateLead
+      summary: updateLead
+      x-required-scope: lead.write
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: leadId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Aktuelle row_version als ETag; fehlend 428, veraltet 412.
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lead'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeadUpdate'
+  /api/v1/companies/{companyId}/integrations:
+    get:
+      operationId: listIntegrations
+      summary: listIntegrations
+      x-required-scope: integration.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IntegrationPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createIntegration
+      summary: createIntegration
+      x-required-scope: integration.manage
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: &id003
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Integration'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IntegrationInput'
+  /api/v1/companies/{companyId}/integrations/{integrationId}/verify:
+    post:
+      operationId: verifyIntegration
+      summary: verifyIntegration
+      x-required-scope: integration.manage
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: integrationId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '202':
+          description: Persistiert; Bearbeitung asynchron
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyInput'
+  /api/v1/companies/{companyId}/reports/management:
+    get:
+      operationId: getManagementReport
+      summary: getManagementReport
+      x-required-scope: report.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JarvisReport'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+      - userAuth: []
+      - serviceAuth: []
+  /api/v1/companies/{companyId}/privacy-requests:
+    post:
+      operationId: createLifecycleRequest
+      summary: createLifecycleRequest
+      x-required-scope: privacy.manage
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '202':
+          description: Persistiert; Bearbeitung asynchron
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LifecycleInput'
+  /public/v1/forms/{formCode}/submissions:
+    post:
+      operationId: submitPublicInquiry
+      summary: submitPublicInquiry
+      x-required-scope: public.form
+      parameters:
+      - name: formCode
+        in: path
+        required: true
+        schema: &id002
+          type: string
+          minLength: 1
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '202':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubmissionReceipt'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FormSubmission'
+  /r/{code}:
+    get:
+      operationId: redirectCampaignLink
+      security: []
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema: *id002
+      responses:
+        '302':
+          description: Feste, freigegebene Ziel-URL
+          headers:
+            Location:
+              schema:
+                type: string
+                format: uri
+        '404':
+          description: Unbekannt oder deaktiviert
+        '429':
+          description: Rate-Limit
+  /api/v1/companies/{companyId}/knowledge:
+    get:
+      operationId: listKnowledge
+      summary: listKnowledge
+      x-required-scope: knowledge.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KnowledgeItemPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createKnowledge
+      summary: createKnowledge
+      x-required-scope: knowledge.write
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KnowledgeItem'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/KnowledgeInput'
+      description: Strenges Facheingabeschema. Beziehungen, Zeiträume und Rechte im
+        Fachservice prüfen. config bei ChannelInput zusätzlich gegen die referenzierte
+        versionierte Kanaldefinition validieren.
+  /api/v1/companies/{companyId}/strategies:
+    get:
+      operationId: listStrategies
+      summary: listStrategies
+      x-required-scope: strategy.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StrategyPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createStrategies
+      summary: createStrategies
+      x-required-scope: strategy.write
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Strategy'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StrategyInput'
+      description: Strenges Facheingabeschema. Beziehungen, Zeiträume und Rechte im
+        Fachservice prüfen. config bei ChannelInput zusätzlich gegen die referenzierte
+        versionierte Kanaldefinition validieren.
+  /api/v1/companies/{companyId}/goals:
+    get:
+      operationId: listGoals
+      summary: listGoals
+      x-required-scope: strategy.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GoalPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createGoals
+      summary: createGoals
+      x-required-scope: strategy.write
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Goal'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoalInput'
+      description: Strenges Facheingabeschema. Beziehungen, Zeiträume und Rechte im
+        Fachservice prüfen. config bei ChannelInput zusätzlich gegen die referenzierte
+        versionierte Kanaldefinition validieren.
+  /api/v1/companies/{companyId}/channels:
+    get:
+      operationId: listChannels
+      summary: listChannels
+      x-required-scope: campaign.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChannelPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createChannels
+      summary: createChannels
+      x-required-scope: campaign.write
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Channel'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChannelInput'
+      description: Strenges Facheingabeschema. Beziehungen, Zeiträume und Rechte im
+        Fachservice prüfen. config bei ChannelInput zusätzlich gegen die referenzierte
+        versionierte Kanaldefinition validieren.
+  /api/v1/companies/{companyId}/assets:
+    get:
+      operationId: listAssets
+      summary: listAssets
+      x-required-scope: asset.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssetPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createAssets
+      summary: createAssets
+      x-required-scope: asset.write
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssetInput'
+      description: Strenges Facheingabeschema. Beziehungen, Zeiträume und Rechte im
+        Fachservice prüfen. config bei ChannelInput zusätzlich gegen die referenzierte
+        versionierte Kanaldefinition validieren.
+  /api/v1/companies/{companyId}/tasks:
+    get:
+      operationId: listTasks
+      summary: listTasks
+      x-required-scope: job.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createTasks
+      summary: createTasks
+      x-required-scope: job.create
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskInput'
+      description: Strenges Facheingabeschema. Beziehungen, Zeiträume und Rechte im
+        Fachservice prüfen. config bei ChannelInput zusätzlich gegen die referenzierte
+        versionierte Kanaldefinition validieren.
+  /api/v1/companies/{companyId}/opportunities:
+    get:
+      operationId: listOpportunities
+      summary: listOpportunities
+      x-required-scope: lead.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpportunityPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createOpportunities
+      summary: createOpportunities
+      x-required-scope: lead.write
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Opportunity'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OpportunityInput'
+      description: Strenges Facheingabeschema. Beziehungen, Zeiträume und Rechte im
+        Fachservice prüfen. config bei ChannelInput zusätzlich gegen die referenzierte
+        versionierte Kanaldefinition validieren.
+  /api/v1/companies/{companyId}/experiments:
+    get:
+      operationId: listExperiments
+      summary: listExperiments
+      x-required-scope: analytics.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExperimentPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createExperiments
+      summary: createExperiments
+      x-required-scope: campaign.write
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiment'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExperimentInput'
+      description: Strenges Facheingabeschema. Beziehungen, Zeiträume und Rechte im
+        Fachservice prüfen. config bei ChannelInput zusätzlich gegen die referenzierte
+        versionierte Kanaldefinition validieren.
+  /api/v1/companies/{companyId}/schedules:
+    get:
+      operationId: listSchedules
+      summary: listSchedules
+      x-required-scope: job.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SchedulePage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createSchedules
+      summary: createSchedules
+      x-required-scope: job.create
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleInput'
+      description: Strenges Facheingabeschema. Beziehungen, Zeiträume und Rechte im
+        Fachservice prüfen. config bei ChannelInput zusätzlich gegen die referenzierte
+        versionierte Kanaldefinition validieren.
+  /api/v1/companies/{companyId}/policies:
+    get:
+      operationId: listPolicies
+      summary: listPolicies
+      x-required-scope: policy.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createPolicies
+      summary: createPolicies
+      x-required-scope: policy.manage
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PolicyInput'
+      description: Strenges Facheingabeschema. Beziehungen, Zeiträume und Rechte im
+        Fachservice prüfen. config bei ChannelInput zusätzlich gegen die referenzierte
+        versionierte Kanaldefinition validieren.
+  /api/v1/companies/{companyId}/entitlements:
+    get:
+      operationId: listEntitlements
+      summary: listEntitlements
+      x-required-scope: company.read
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntitlementPage'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createEntitlements
+      summary: createEntitlements
+      x-required-scope: organization.manage
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entitlement'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EntitlementInput'
+      description: Strenges Facheingabeschema. Beziehungen, Zeiträume und Rechte im
+        Fachservice prüfen. config bei ChannelInput zusätzlich gegen die referenzierte
+        versionierte Kanaldefinition validieren.
+  /api/v1/companies/{companyId}/assets/{assetId}/versions:
+    post:
+      operationId: createAssetVersion
+      summary: createAssetVersion
+      x-required-scope: asset.write
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id003
+      - name: assetId
+        in: path
+        required: true
+        schema: *id003
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '201':
+          description: Erfolg
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ObjectRecord'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContentVersionInput'
+  /api/v1/companies/{companyId}/publications:
+    post:
+      operationId: requestPublication
+      summary: requestPublication
+      x-required-scope: publication.request
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema: *id003
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      responses:
+        '202':
+          description: Persistiert; Bearbeitung asynchron
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        '400':
+          description: Schemafehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentifizierung fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Recht oder Policy fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objekt nicht sichtbar/vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Konflikt oder Idempotenzschlüssel mit anderem Inhalt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '412':
+          description: Version veraltet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Fachvalidierung fehlgeschlagen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '428':
+          description: Versionsheader fehlt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Kontingent erschöpft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Abhängigkeit nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublicationInput'
+  /webhooks/v1/{connectionId}/events:
+    post:
+      operationId: receiveInternalEvent
+      security: []
+      parameters:
+      - name: connectionId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-OS-Timestamp
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^[0-9]+$
+      - name: X-OS-Signature
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./events.schema.json
+      responses:
+        '202':
+          description: Dauerhaft in Inbox angenommen; nicht zwingend fachlich verarbeitet
+        '400':
+          description: Ungültiges Schema/Größe
+        '401':
+          description: Signatur/Zeit ungültig
+        '403':
+          description: Firmenbindung falsch
+        '429':
+          description: Rate-Limit
+        '503':
+          description: Speicherung nicht möglich
+components:
+  securitySchemes:
+    userAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    serviceAuth:
+      type: http
+      scheme: bearer
+      description: Gehasht gespeicherter, firmenspezifischer API-Service-Token
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code: *id002
+        message: *id002
+        correlationId: *id001
+        details:
+          type: object
+          additionalProperties: true
+      required:
+      - code
+      - message
+      - correlationId
+    Money:
+      type: object
+      additionalProperties: false
+      properties:
+        amountMicros:
+          type: string
+          pattern: ^-?[0-9]+$
+        currency:
+          type: string
+          pattern: ^[A-Z]{3}$
+      required:
+      - amountMicros
+      - currency
+    Accepted:
+      type: object
+      additionalProperties: false
+      properties:
+        jobId: *id001
+        state:
+          type: string
+          enum:
+          - draft
+          - awaiting_approval
+          - queued
+          - blocked
+        statusUrl:
+          type: string
+      required:
+      - jobId
+      - state
+      - statusUrl
+    Company:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        organizationId: *id001
+        name: *id002
+        timezone: *id002
+        currency: *id002
+        rowVersion:
+          type: integer
+          minimum: 1
+      required:
+      - id
+      - organizationId
+      - name
+      - timezone
+      - currency
+      - rowVersion
+    CompanyInput:
+      type: object
+      additionalProperties: false
+      properties:
+        name: *id002
+        legalController: *id002
+        timezone: *id002
+        currency: *id002
+      required:
+      - name
+      - legalController
+      - timezone
+      - currency
+    CampaignInput:
+      type: object
+      additionalProperties: false
+      properties:
+        name: *id002
+        objective: *id002
+        audience:
+          type: object
+          additionalProperties: true
+        startsAt:
+          type: string
+          format: date-time
+        endsAt:
+          type: string
+          format: date-time
+      required:
+      - name
+      - objective
+      - audience
+    Campaign:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        companyId: *id001
+        name: *id002
+        status:
+          type: string
+          enum:
+          - draft
+          - planned
+          - producing
+          - review
+          - approved
+          - active
+          - paused
+          - completed
+          - archived
+        rowVersion:
+          type: integer
+      required:
+      - id
+      - companyId
+      - name
+      - status
+      - rowVersion
+    CommandInput:
+      type: object
+      additionalProperties: false
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 8000
+        campaignId: *id001
+        attachments:
+          type: array
+          items: *id001
+          maxItems: 10
+      required:
+      - text
+    Job:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        companyId: *id001
+        state:
+          type: string
+          enum:
+          - draft
+          - awaiting_approval
+          - queued
+          - running
+          - quality_review
+          - completed
+          - paused
+          - failed
+          - blocked
+          - canceled
+          - rework_required
+          - cancel_requested
+        steps:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              key: *id002
+              state: *id002
+              evidence:
+                type: array
+                items: *id002
+            required:
+            - key
+            - state
+            - evidence
+        cost:
+          $ref: '#/components/schemas/Money'
+        rowVersion:
+          type: integer
+      required:
+      - id
+      - companyId
+      - state
+      - steps
+      - rowVersion
+    JobControl:
+      type: object
+      additionalProperties: false
+      properties:
+        action:
+          type: string
+          enum:
+          - pause
+          - resume
+          - cancel
+        reason: *id002
+      required:
+      - action
+      - reason
+    ApprovalDecision:
+      type: object
+      additionalProperties: false
+      properties:
+        decision:
+          type: string
+          enum:
+          - approve
+          - reject
+        payloadDigest:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        targetAccount: *id002
+        policyVersion:
+          type: integer
+          minimum: 1
+        comment:
+          type: string
+          maxLength: 2000
+      required:
+      - decision
+      - payloadDigest
+      - targetAccount
+      - policyVersion
+    BudgetInput:
+      type: object
+      additionalProperties: false
+      properties:
+        scopeKind:
+          type: string
+          enum:
+          - company
+          - campaign
+          - team
+          - job
+        scopeId: *id001
+        category:
+          type: string
+          enum:
+          - advertising
+          - ai
+          - software
+          - production
+          - personnel
+          - other
+        limit:
+          $ref: '#/components/schemas/Money'
+        periodStart:
+          type: string
+          format: date-time
+        periodEnd:
+          type: string
+          format: date-time
+        mode:
+          type: string
+          enum:
+          - advisory
+          - autonomous
+      required:
+      - scopeKind
+      - category
+      - limit
+      - periodStart
+      - periodEnd
+      - mode
+    UploadInput:
+      type: object
+      additionalProperties: false
+      properties:
+        filename:
+          type: string
+          maxLength: 180
+        mimeType: *id002
+        byteSize:
+          type: integer
+          minimum: 1
+        campaignId: *id001
+      required:
+      - filename
+      - mimeType
+      - byteSize
+    UploadSession:
+      type: object
+      additionalProperties: false
+      properties:
+        sessionId: *id001
+        uploadUrl:
+          type: string
+          format: uri
+        expiresAt:
+          type: string
+          format: date-time
+        state:
+          type: string
+          enum:
+          - quarantine
+      required:
+      - sessionId
+      - uploadUrl
+      - expiresAt
+      - state
+    FormSubmission:
+      type: object
+      additionalProperties: false
+      properties:
+        fullName:
+          type: string
+          minLength: 1
+          maxLength: 180
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          maxLength: 40
+        postalCode:
+          type: string
+          maxLength: 12
+        message:
+          type: string
+          maxLength: 4000
+        privacyNoticeVersion: *id002
+        requestContactChannel:
+          type: string
+          enum:
+          - email
+          - phone
+        marketingOptIn:
+          type: boolean
+          default: false
+        marketingConsentTextVersion: *id002
+        formToken: *id002
+      required:
+      - fullName
+      - email
+      - message
+      - privacyNoticeVersion
+      - requestContactChannel
+      - formToken
+      allOf:
+      - if:
+          properties:
+            marketingOptIn:
+              const: true
+          required:
+          - marketingOptIn
+        then:
+          required:
+          - marketingConsentTextVersion
+    SubmissionReceipt:
+      type: object
+      additionalProperties: false
+      properties:
+        requestId: *id001
+        status:
+          type: string
+          enum:
+          - received
+      required:
+      - requestId
+      - status
+    Lead:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        companyId: *id001
+        status: *id002
+        score:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          maximum: 100
+        coverage:
+          type: number
+          minimum: 0
+          maximum: 1
+        reasons:
+          type: array
+          items: *id002
+        missingFields:
+          type: array
+          items: *id002
+        rowVersion:
+          type: integer
+      required:
+      - id
+      - companyId
+      - status
+      - score
+      - coverage
+      - reasons
+      - missingFields
+      - rowVersion
+    LeadUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        status:
+          type: string
+          enum:
+          - reviewed
+          - qualified
+          - disqualified
+          - converted
+          - closed
+        assignedUserId: *id001
+        reason: *id002
+      required:
+      - status
+      - reason
+    Integration:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        provider: *id002
+        status:
+          type: string
+          enum:
+          - not_connected
+          - pending
+          - verified_read
+          - verified_write
+          - expired
+          - error
+          - manual_only
+        capabilities:
+          type: array
+          items: *id002
+        lastVerifiedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+      required:
+      - id
+      - provider
+      - status
+      - capabilities
+      - lastVerifiedAt
+    JarvisReport:
+      type: object
+      additionalProperties: false
+      properties:
+        schemaVersion:
+          type: string
+          const: '1.0'
+        companyId: *id001
+        period:
+          type: object
+          additionalProperties: false
+          properties:
+            from:
+              type: string
+              format: date-time
+            to:
+              type: string
+              format: date-time
+          required:
+          - from
+          - to
+        generatedAt:
+          type: string
+          format: date-time
+        dataQuality:
+          type: string
+          enum:
+          - complete
+          - partial
+          - stale
+          - test
+        summary:
+          type: string
+          maxLength: 2500
+        metrics:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              key: *id002
+              value:
+                type:
+                - number
+                - 'null'
+              unit: *id002
+              source: *id002
+              asOf:
+                type: string
+                format: date-time
+            required:
+            - key
+            - value
+            - unit
+            - source
+            - asOf
+        decisions:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              approvalId: *id001
+              title: *id002
+              dueAt:
+                type: string
+                format: date-time
+            required:
+            - approvalId
+            - title
+            - dueAt
+        blockers:
+          type: array
+          items: *id002
+        evidence:
+          type: array
+          items: *id002
+      required:
+      - schemaVersion
+      - companyId
+      - period
+      - generatedAt
+      - dataQuality
+      - summary
+      - metrics
+      - decisions
+      - blockers
+      - evidence
+    LifecycleInput:
+      type: object
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          enum:
+          - export
+          - erase
+          - restrict
+        subjectReference: *id002
+        reason: *id002
+      required:
+      - kind
+      - subjectReference
+      - reason
+    ObjectRecord:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        companyId: *id001
+        schemaVersion:
+          type: integer
+          minimum: 1
+        data:
+          type: object
+          additionalProperties: true
+        rowVersion:
+          type: integer
+          minimum: 1
+      required:
+      - id
+      - companyId
+      - schemaVersion
+      - data
+      - rowVersion
+    Page:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ObjectRecord'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    KnowledgeInput:
+      type: object
+      additionalProperties: false
+      properties:
+        sourceId: *id003
+        title: &id006
+          type: string
+          minLength: 1
+          maxLength: 250
+        body: &id007
+          type: string
+          minLength: 1
+          maxLength: 50000
+        factStatus: &id008
+          type: string
+          enum:
+          - external
+          - assumption
+          - proposed_confirmation
+        validUntil: &id009
+          type: string
+          format: date-time
+      required:
+      - sourceId
+      - title
+      - body
+      - factStatus
+    StrategyInput:
+      type: object
+      additionalProperties: false
+      properties:
+        objective: &id010
+          type: string
+          minLength: 1
+          maxLength: 4000
+        positioning: &id011
+          type: string
+          minLength: 1
+          maxLength: 8000
+        sourceIds: &id005
+          type: array
+          items: *id003
+          maxItems: 100
+          uniqueItems: true
+        assumptions: &id012
+          type: array
+          maxItems: 50
+          items:
+            type: string
+            minLength: 1
+            maxLength: 2000
+        reviewAt: &id013
+          type: string
+          format: date-time
+      required:
+      - objective
+      - positioning
+      - sourceIds
+      - assumptions
+      - reviewAt
+    GoalInput:
+      type: object
+      additionalProperties: false
+      properties:
+        strategyId: *id003
+        metricKey: &id004
+          type: string
+          minLength: 1
+        target: &id014
+          type: number
+        unit: *id004
+        periodStart: &id015
+          type: string
+          format: date
+        periodEnd: &id016
+          type: string
+          format: date
+      required:
+      - metricKey
+      - target
+      - unit
+      - periodStart
+      - periodEnd
+    ChannelInput:
+      type: object
+      additionalProperties: false
+      properties:
+        definitionId: *id003
+        definitionSchemaVersion: &id017
+          type: integer
+          minimum: 1
+        label: &id018
+          type: string
+          minLength: 1
+          maxLength: 120
+        config: &id019
+          type: object
+          additionalProperties: true
+      required:
+      - definitionId
+      - definitionSchemaVersion
+      - label
+      - config
+    AssetInput:
+      type: object
+      additionalProperties: false
+      properties:
+        campaignId: *id003
+        kind: &id020
+          type: string
+          enum:
+          - text
+          - image
+          - video
+          - print
+          - landingpage
+          - audio
+        name: &id021
+          type: string
+          minLength: 1
+          maxLength: 180
+        rightsRecordId: *id003
+      required:
+      - kind
+      - name
+      - rightsRecordId
+    TaskInput:
+      type: object
+      additionalProperties: false
+      properties:
+        campaignId: *id003
+        kind: &id022
+          type: string
+          enum:
+          - human
+          - agent
+          - deterministic
+        title: &id023
+          type: string
+          minLength: 1
+          maxLength: 250
+        goal: &id024
+          type: string
+          minLength: 1
+          maxLength: 8000
+        assigneeUserId: *id003
+        dependsOnTaskIds: *id005
+        dueAt: &id025
+          type: string
+          format: date-time
+        acceptanceCriteria: &id026
+          type: array
+          minItems: 1
+          maxItems: 30
+          items:
+            type: string
+            minLength: 1
+            maxLength: 2000
+      required:
+      - kind
+      - title
+      - goal
+      - acceptanceCriteria
+    OpportunityInput:
+      type: object
+      additionalProperties: false
+      properties:
+        leadId: *id003
+        ownerUserId: *id003
+        expectedValue: &id027
+          $ref: '#/components/schemas/Money'
+        notes: &id028
+          type: string
+          minLength: 1
+          maxLength: 4000
+      required:
+      - leadId
+    ExperimentInput:
+      type: object
+      additionalProperties: false
+      properties:
+        campaignId: *id003
+        hypothesis: &id029
+          type: string
+          minLength: 1
+          maxLength: 4000
+        primaryMetric: *id004
+        variants: &id030
+          type: array
+          minItems: 2
+          maxItems: 5
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              key: *id004
+              assetVersionId: *id003
+              allocation:
+                type: number
+                exclusiveMinimum: 0
+                maximum: 1
+            required:
+            - key
+            - assetVersionId
+            - allocation
+        minObservations: &id031
+          type: integer
+          minimum: 1
+        endsAt: &id032
+          type: string
+          format: date-time
+        stopBudget: &id033
+          $ref: '#/components/schemas/Money'
+      required:
+      - campaignId
+      - hypothesis
+      - primaryMetric
+      - variants
+      - minObservations
+      - endsAt
+      - stopBudget
+    ScheduleInput:
+      type: object
+      additionalProperties: false
+      properties:
+        cronExpression: &id034
+          type: string
+          minLength: 1
+          maxLength: 120
+        timezone: *id004
+        commandTemplate: &id035
+          $ref: '#/components/schemas/CommandInput'
+        maxOccurrences: &id036
+          type: integer
+          minimum: 1
+          maximum: 366
+        perRunCostCap: &id037
+          $ref: '#/components/schemas/Money'
+        startsAt: &id038
+          type: string
+          format: date-time
+      required:
+      - cronExpression
+      - timezone
+      - commandTemplate
+      - maxOccurrences
+      - perRunCostCap
+      - startsAt
+    PolicyInput:
+      type: object
+      additionalProperties: false
+      properties:
+        scopeKind: &id039
+          type: string
+          enum:
+          - company
+          - department
+          - channel
+          - campaign
+          - process
+          - risk
+        scopeId: *id003
+        riskClass: &id040
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+        autonomy: &id041
+          type: integer
+          minimum: 1
+          maximum: 4
+        allowActions: &id042
+          type: array
+          items: *id004
+          maxItems: 100
+        denyActions: &id043
+          type: array
+          items: *id004
+          maxItems: 100
+        costCap: &id044
+          $ref: '#/components/schemas/Money'
+        maxModelCalls: &id045
+          type: integer
+          minimum: 0
+          maximum: 50
+      required:
+      - scopeKind
+      - riskClass
+      - autonomy
+      - allowActions
+      - denyActions
+    EntitlementInput:
+      type: object
+      additionalProperties: false
+      properties:
+        planVersionId: *id003
+        featureKey: *id004
+        quantityLimit: &id046
+          type: integer
+          minimum: 0
+        validFrom: &id047
+          type: string
+          format: date-time
+        validUntil: &id048
+          type: string
+          format: date-time
+      required:
+      - featureKey
+      - validFrom
+    UploadCompleteInput:
+      type: object
+      additionalProperties: false
+      properties:
+        claimedSha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        claimedByteSize:
+          type: integer
+          minimum: 1
+      required:
+      - claimedSha256
+      - claimedByteSize
+    VerifyInput:
+      type: object
+      additionalProperties: false
+      properties:
+        mode:
+          type: string
+          enum:
+          - read
+          - write
+        authorizedTestTarget: *id004
+        maxCost:
+          $ref: '#/components/schemas/Money'
+      required:
+      - mode
+    ContentVersionInput:
+      type: object
+      additionalProperties: false
+      properties:
+        rightsRecordId: *id003
+        uploadSessionId: *id003
+        textBody:
+          type: string
+          minLength: 1
+          maxLength: 100000
+        sourceIds: *id005
+      required:
+      - rightsRecordId
+      oneOf:
+      - required:
+        - uploadSessionId
+        not:
+          required:
+          - textBody
+      - required:
+        - textBody
+        not:
+          required:
+          - uploadSessionId
+    IntegrationInput:
+      type: object
+      additionalProperties: false
+      properties:
+        provider: *id004
+        externalAccountId: *id004
+        requestedCapabilities:
+          type: array
+          items: *id004
+          maxItems: 50
+        authKind:
+          type: string
+          enum:
+          - oauth
+          - server_key
+          - manual
+          - service
+        credentialReference: *id004
+      required:
+      - provider
+      - externalAccountId
+      - requestedCapabilities
+      - authKind
+    PublicationInput:
+      type: object
+      additionalProperties: false
+      properties:
+        assetVersionId: *id003
+        integrationId: *id003
+        targetAccount: *id004
+        approvalId: *id003
+        scheduledAt:
+          type: string
+          format: date-time
+      required:
+      - assetVersionId
+      - integrationId
+      - targetAccount
+      - approvalId
+    KnowledgeItem:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id003
+        companyId: *id003
+        rowVersion:
+          type: integer
+          minimum: 1
+        createdAt:
+          type: string
+          format: date-time
+        sourceId: *id003
+        title: *id006
+        body: *id007
+        factStatus: *id008
+        validUntil: *id009
+        state:
+          type: string
+          enum:
+          - external
+          - assumption
+          - proposed_confirmation
+          - confirmed
+          - retired
+      required:
+      - id
+      - companyId
+      - rowVersion
+      - createdAt
+      - state
+      - sourceId
+      - title
+      - body
+      - factStatus
+    KnowledgeItemPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/KnowledgeItem'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    Strategy:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id003
+        companyId: *id003
+        rowVersion:
+          type: integer
+          minimum: 1
+        createdAt:
+          type: string
+          format: date-time
+        objective: *id010
+        positioning: *id011
+        sourceIds: *id005
+        assumptions: *id012
+        reviewAt: *id013
+        state:
+          type: string
+          enum:
+          - draft
+          - proposed
+          - approved
+          - retired
+      required:
+      - id
+      - companyId
+      - rowVersion
+      - createdAt
+      - state
+      - objective
+      - positioning
+      - sourceIds
+      - assumptions
+      - reviewAt
+    StrategyPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Strategy'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    Goal:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id003
+        companyId: *id003
+        rowVersion:
+          type: integer
+          minimum: 1
+        createdAt:
+          type: string
+          format: date-time
+        strategyId: *id003
+        metricKey: *id004
+        target: *id014
+        unit: *id004
+        periodStart: *id015
+        periodEnd: *id016
+        state:
+          type: string
+          enum:
+          - active
+          - inactive
+      required:
+      - id
+      - companyId
+      - rowVersion
+      - createdAt
+      - state
+      - metricKey
+      - target
+      - unit
+      - periodStart
+      - periodEnd
+    GoalPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Goal'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    Channel:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id003
+        companyId: *id003
+        rowVersion:
+          type: integer
+          minimum: 1
+        createdAt:
+          type: string
+          format: date-time
+        definitionId: *id003
+        definitionSchemaVersion: *id017
+        label: *id018
+        config: *id019
+        state:
+          type: string
+          enum:
+          - active
+          - inactive
+      required:
+      - id
+      - companyId
+      - rowVersion
+      - createdAt
+      - state
+      - definitionId
+      - definitionSchemaVersion
+      - label
+      - config
+    ChannelPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Channel'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    Asset:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id003
+        companyId: *id003
+        rowVersion:
+          type: integer
+          minimum: 1
+        createdAt:
+          type: string
+          format: date-time
+        campaignId: *id003
+        kind: *id020
+        name: *id021
+        rightsRecordId: *id003
+        state:
+          type: string
+          enum:
+          - draft
+          - review
+          - approved
+          - published
+          - archived
+      required:
+      - id
+      - companyId
+      - rowVersion
+      - createdAt
+      - state
+      - kind
+      - name
+      - rightsRecordId
+    AssetPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Asset'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    Task:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id003
+        companyId: *id003
+        rowVersion:
+          type: integer
+          minimum: 1
+        createdAt:
+          type: string
+          format: date-time
+        campaignId: *id003
+        kind: *id022
+        title: *id023
+        goal: *id024
+        assigneeUserId: *id003
+        dependsOnTaskIds: *id005
+        dueAt: *id025
+        acceptanceCriteria: *id026
+        state:
+          type: string
+          enum:
+          - backlog
+          - ready
+          - running
+          - review
+          - blocked
+          - completed
+          - canceled
+      required:
+      - id
+      - companyId
+      - rowVersion
+      - createdAt
+      - state
+      - kind
+      - title
+      - goal
+      - acceptanceCriteria
+    TaskPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Task'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    Opportunity:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id003
+        companyId: *id003
+        rowVersion:
+          type: integer
+          minimum: 1
+        createdAt:
+          type: string
+          format: date-time
+        leadId: *id003
+        ownerUserId: *id003
+        expectedValue: *id027
+        notes: *id028
+        state:
+          type: string
+          enum:
+          - open
+          - qualified
+          - quote_requested
+          - won
+          - lost
+      required:
+      - id
+      - companyId
+      - rowVersion
+      - createdAt
+      - state
+      - leadId
+    OpportunityPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Opportunity'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    Experiment:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id003
+        companyId: *id003
+        rowVersion:
+          type: integer
+          minimum: 1
+        createdAt:
+          type: string
+          format: date-time
+        campaignId: *id003
+        hypothesis: *id029
+        primaryMetric: *id004
+        variants: *id030
+        minObservations: *id031
+        endsAt: *id032
+        stopBudget: *id033
+        state:
+          type: string
+          enum:
+          - draft
+          - running
+          - completed
+          - stopped
+      required:
+      - id
+      - companyId
+      - rowVersion
+      - createdAt
+      - state
+      - campaignId
+      - hypothesis
+      - primaryMetric
+      - variants
+      - minObservations
+      - endsAt
+      - stopBudget
+    ExperimentPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Experiment'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    Schedule:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id003
+        companyId: *id003
+        rowVersion:
+          type: integer
+          minimum: 1
+        createdAt:
+          type: string
+          format: date-time
+        cronExpression: *id034
+        timezone: *id004
+        commandTemplate: *id035
+        maxOccurrences: *id036
+        perRunCostCap: *id037
+        startsAt: *id038
+        state:
+          type: string
+          enum:
+          - draft
+          - enabled
+          - disabled
+      required:
+      - id
+      - companyId
+      - rowVersion
+      - createdAt
+      - state
+      - cronExpression
+      - timezone
+      - commandTemplate
+      - maxOccurrences
+      - perRunCostCap
+      - startsAt
+    SchedulePage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Schedule'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    Policy:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id003
+        companyId: *id003
+        rowVersion:
+          type: integer
+          minimum: 1
+        createdAt:
+          type: string
+          format: date-time
+        scopeKind: *id039
+        scopeId: *id003
+        riskClass: *id040
+        autonomy: *id041
+        allowActions: *id042
+        denyActions: *id043
+        costCap: *id044
+        maxModelCalls: *id045
+        state:
+          type: string
+          enum:
+          - draft
+          - active
+          - retired
+      required:
+      - id
+      - companyId
+      - rowVersion
+      - createdAt
+      - state
+      - scopeKind
+      - riskClass
+      - autonomy
+      - allowActions
+      - denyActions
+    PolicyPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Policy'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    Entitlement:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id003
+        companyId: *id003
+        rowVersion:
+          type: integer
+          minimum: 1
+        createdAt:
+          type: string
+          format: date-time
+        planVersionId: *id003
+        featureKey: *id004
+        quantityLimit: *id046
+        validFrom: *id047
+        validUntil: *id048
+        state:
+          type: string
+          enum:
+          - active
+          - inactive
+      required:
+      - id
+      - companyId
+      - rowVersion
+      - createdAt
+      - state
+      - featureKey
+      - validFrom
+    EntitlementPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Entitlement'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    CompanyPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Company'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    CampaignPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Campaign'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    JobPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Job'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    LeadPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Lead'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    IntegrationPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Integration'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    Budget:
+      type: object
+      additionalProperties: false
+      properties:
+        id: &id049
+          type: string
+          format: uuid
+        companyId: *id049
+        scopeKind: &id050
+          type: string
+          minLength: 1
+        category: *id050
+        limit:
+          $ref: '#/components/schemas/Money'
+        reserved:
+          $ref: '#/components/schemas/Money'
+        settled:
+          $ref: '#/components/schemas/Money'
+        periodStart:
+          type: string
+          format: date-time
+        periodEnd:
+          type: string
+          format: date-time
+        mode:
+          type: string
+          enum:
+          - advisory
+          - autonomous
+        rowVersion:
+          type: integer
+          minimum: 1
+      required:
+      - id
+      - companyId
+      - scopeKind
+      - category
+      - limit
+      - reserved
+      - settled
+      - periodStart
+      - periodEnd
+      - mode
+      - rowVersion
+    Approval:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id049
+        companyId: *id049
+        actionType: *id050
+        targetAccount: *id050
+        payloadDigest:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        policyVersion:
+          type: integer
+          minimum: 1
+        state:
+          type: string
+          enum:
+          - pending
+          - approved
+          - rejected
+          - expired
+          - revoked
+          - consumed
+        expiresAt:
+          type: string
+          format: date-time
+        rowVersion:
+          type: integer
+          minimum: 1
+      required:
+      - id
+      - companyId
+      - actionType
+      - targetAccount
+      - payloadDigest
+      - policyVersion
+      - state
+      - expiresAt
+      - rowVersion
+    BudgetPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Budget'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+    ApprovalPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Approval'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor

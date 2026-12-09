@@ -1,0 +1,5954 @@
+[
+  {
+    "table": "organizations",
+    "scope": "org",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "legal_name",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "billing_currency",
+        "type": "char(3)",
+        "nullable": false
+      },
+      {
+        "name": "controller_reference",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(id); status active/suspended/closing",
+    "lifecycle_class": "Vertragsstammdaten",
+    "implemented": false
+  },
+  {
+    "table": "users",
+    "scope": "global",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "auth_user_id",
+        "type": "uuid",
+        "nullable": false
+      },
+      {
+        "name": "display_name",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "locale",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "disabled_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(auth_user_id); FK auth.users(id), kein Passwortspiegel",
+    "lifecycle_class": "Identitäten",
+    "implemented": false
+  },
+  {
+    "table": "roles",
+    "scope": "global",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "code",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "label",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "system_role",
+        "type": "boolean",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(code)",
+    "lifecycle_class": "Systemkonfiguration",
+    "implemented": false
+  },
+  {
+    "table": "permissions",
+    "scope": "global",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "code",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(code)",
+    "lifecycle_class": "Systemkonfiguration",
+    "implemented": false
+  },
+  {
+    "table": "role_permissions",
+    "scope": "global",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "role_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "roles.id"
+      },
+      {
+        "name": "permission_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "permissions.id"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(role_id,permission_id)",
+    "lifecycle_class": "Systemkonfiguration",
+    "implemented": false
+  },
+  {
+    "table": "organization_memberships",
+    "scope": "org",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "users.id"
+      },
+      {
+        "name": "role_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "roles.id"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "invited_by",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "users.id"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(organization_id,user_id); kein implizites Firmenleserecht",
+    "lifecycle_class": "Berechtigungen",
+    "implemented": false
+  },
+  {
+    "table": "companies",
+    "scope": "org",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "legal_controller",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "timezone",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "base_currency",
+        "type": "char(3)",
+        "nullable": false
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "industry_code",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(organization_id,id); timezone IANA; delete restricted",
+    "lifecycle_class": "Unternehmensstammdaten",
+    "implemented": false
+  },
+  {
+    "table": "company_memberships",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "users.id"
+      },
+      {
+        "name": "role_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "roles.id"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "valid_until",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(organization_id,company_id,user_id)",
+    "lifecycle_class": "Berechtigungen",
+    "implemented": false
+  },
+  {
+    "table": "company_profiles",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "version",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "business_model",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "website_url",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "brand_asset_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "content_assets(organization_id,company_id,id)"
+      },
+      {
+        "name": "confirmed_by",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "users.id"
+      },
+      {
+        "name": "confirmed_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,version); bestätigte Version unveränderlich",
+    "lifecycle_class": "Unternehmenswissen",
+    "implemented": false
+  },
+  {
+    "table": "company_features",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "feature_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "enabled",
+        "type": "boolean",
+        "nullable": false
+      },
+      {
+        "name": "config",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "schema_version",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,feature_key); JSON Schema je feature",
+    "lifecycle_class": "Systemkonfiguration",
+    "implemented": false
+  },
+  {
+    "table": "knowledge_sources",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "kind",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "uri",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "source_asset_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "content_assets(organization_id,company_id,id)"
+      },
+      {
+        "name": "retrieved_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "content_digest",
+        "type": "char(64)",
+        "nullable": false
+      },
+      {
+        "name": "trust_class",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "kind internal/web/file/manual; trust bestätigt/extern/Annahme",
+    "lifecycle_class": "Wissen",
+    "implemented": false
+  },
+  {
+    "table": "knowledge_items",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "source_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "knowledge_sources(organization_id,company_id,id)"
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "body",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "fact_status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "valid_from",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "valid_until",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "supersedes_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "knowledge_items(organization_id,company_id,id)"
+      },
+      {
+        "name": "confirmed_by",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "users.id"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "FTS(title,body); valid_until>valid_from; keine Secrets",
+    "lifecycle_class": "Wissen",
+    "implemented": false
+  },
+  {
+    "table": "knowledge_chunks",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "knowledge_item_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "knowledge_items(organization_id,company_id,id)"
+      },
+      {
+        "name": "ordinal",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "body",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "content_digest",
+        "type": "char(64)",
+        "nullable": false
+      },
+      {
+        "name": "token_estimate",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(knowledge_item_id,ordinal); token_estimate>=0; Embeddings später",
+    "lifecycle_class": "Wissen",
+    "implemented": false
+  },
+  {
+    "table": "strategies",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "version",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "objective",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "plan",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "approved_by",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "users.id"
+      },
+      {
+        "name": "review_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,version); Status draft/proposed/approved/retired",
+    "lifecycle_class": "Strategie",
+    "implemented": false
+  },
+  {
+    "table": "goals",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "strategy_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "strategies(organization_id,company_id,id)"
+      },
+      {
+        "name": "metric_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "target",
+        "type": "numeric(20,6)",
+        "nullable": false
+      },
+      {
+        "name": "unit",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "period_start",
+        "type": "date",
+        "nullable": false
+      },
+      {
+        "name": "period_end",
+        "type": "date",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "period_end>=period_start; Ziel und Ist getrennt",
+    "lifecycle_class": "Strategie",
+    "implemented": false
+  },
+  {
+    "table": "strategy_scenarios",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "strategy_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "strategies(organization_id,company_id,id)"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "assumptions",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "projections",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "uncertainty",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(strategy_id,name); niemals als Istwert aggregieren",
+    "lifecycle_class": "Strategie",
+    "implemented": false
+  },
+  {
+    "table": "channel_definitions",
+    "scope": "global",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "label",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "schema_version",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "config_schema",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "capability_schema",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(key,schema_version); keine ausführbaren Nutzerskripte",
+    "lifecycle_class": "Systemkonfiguration",
+    "implemented": false
+  },
+  {
+    "table": "company_channels",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "definition_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "channel_definitions.id"
+      },
+      {
+        "name": "label",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "config",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "integration_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "integrations(organization_id,company_id,id)"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,definition_id,label)",
+    "lifecycle_class": "Kanalkonfiguration",
+    "implemented": false
+  },
+  {
+    "table": "campaigns",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "objective",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "audience",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "starts_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "ends_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "strategy_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "strategies(organization_id,company_id,id)"
+      },
+      {
+        "name": "brief_version",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "ends_at>=starts_at; Status draft/planned/producing/review/approved/active/paused/completed/archived",
+    "lifecycle_class": "Kampagnen",
+    "implemented": false
+  },
+  {
+    "table": "campaign_channels",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "campaign_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "campaigns(organization_id,company_id,id)"
+      },
+      {
+        "name": "channel_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "company_channels(organization_id,company_id,id)"
+      },
+      {
+        "name": "config",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(campaign_id,channel_id)",
+    "lifecycle_class": "Kampagnen",
+    "implemented": false
+  },
+  {
+    "table": "content_assets",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "campaign_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "campaigns(organization_id,company_id,id)"
+      },
+      {
+        "name": "kind",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "active_version_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "content_versions(organization_id,company_id,id)"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "kind text/image/video/print/landingpage/audio; cross-version scope prüfen",
+    "lifecycle_class": "Medien",
+    "implemented": false
+  },
+  {
+    "table": "content_versions",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "asset_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "content_assets(organization_id,company_id,id)"
+      },
+      {
+        "name": "version",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "storage_key",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "body",
+        "type": "jsonb",
+        "nullable": true
+      },
+      {
+        "name": "sha256",
+        "type": "char(64)",
+        "nullable": false
+      },
+      {
+        "name": "source_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "knowledge_sources(organization_id,company_id,id)"
+      },
+      {
+        "name": "model_run_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "job_runs(organization_id,company_id,id)"
+      },
+      {
+        "name": "rights_record_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "rights_records(organization_id,company_id,id)"
+      },
+      {
+        "name": "validation_state",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(asset_id,version); body oder storage_key vorhanden; immutabel",
+    "lifecycle_class": "Medien",
+    "implemented": false
+  },
+  {
+    "table": "rights_records",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "owner_name",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "license_type",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "proof_asset_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "content_assets(organization_id,company_id,id)"
+      },
+      {
+        "name": "allowed_uses",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "expires_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "person_release_reference",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "synthetic",
+        "type": "boolean",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "Unknown-Nutzungsrechte sperren Veröffentlichung",
+    "lifecycle_class": "Rechtenachweise",
+    "implemented": false
+  },
+  {
+    "table": "upload_sessions",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "object_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "uploader_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "users.id"
+      },
+      {
+        "name": "mime_claim",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "bytes_limit",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "expires_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "scan_result",
+        "type": "jsonb",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(object_key); bytes_limit>0; quarantine/scanning/accepted/rejected",
+    "lifecycle_class": "Medien",
+    "implemented": false
+  },
+  {
+    "table": "landing_pages",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "campaign_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "campaigns(organization_id,company_id,id)"
+      },
+      {
+        "name": "asset_version_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "content_versions(organization_id,company_id,id)"
+      },
+      {
+        "name": "slug",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "domain",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "published_action_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "external_actions(organization_id,company_id,id)"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(domain,slug); veröffentlichte Version benötigt Freigabe",
+    "lifecycle_class": "Kampagnen",
+    "implemented": false
+  },
+  {
+    "table": "tracking_links",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "campaign_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "campaigns(organization_id,company_id,id)"
+      },
+      {
+        "name": "channel_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "company_channels(organization_id,company_id,id)"
+      },
+      {
+        "name": "public_code",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "destination_url",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "variant_key",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(public_code); feste erlaubte Zieldomain; kein Open Redirect",
+    "lifecycle_class": "Tracking",
+    "implemented": false
+  },
+  {
+    "table": "experiments",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "campaign_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "campaigns(organization_id,company_id,id)"
+      },
+      {
+        "name": "hypothesis",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "primary_metric",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "allocation",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "stop_rule",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "starts_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "ends_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "result",
+        "type": "jsonb",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "Variantenallokation=1; Mindestdaten/Abbruchregeln versioniert",
+    "lifecycle_class": "Kampagnen",
+    "implemented": false
+  },
+  {
+    "table": "agent_definitions",
+    "scope": "global",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "code",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "department",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "purpose",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "active_version_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "agent_versions.id"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(code)",
+    "lifecycle_class": "Systemkonfiguration",
+    "implemented": false
+  },
+  {
+    "table": "agent_versions",
+    "scope": "global",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "agent_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "agent_definitions.id"
+      },
+      {
+        "name": "version",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "input_schema",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "output_schema",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "tool_allowlist",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "model_policy",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "prompt_digest",
+        "type": "char(64)",
+        "nullable": false
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(agent_id,version); aktive Version immutabel",
+    "lifecycle_class": "Systemkonfiguration",
+    "implemented": false
+  },
+  {
+    "table": "skills",
+    "scope": "global",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "code",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "owner",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "source_reference",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "license",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(code); echte Herkunft erst nach Inventar",
+    "lifecycle_class": "Systemkonfiguration",
+    "implemented": false
+  },
+  {
+    "table": "skill_versions",
+    "scope": "global",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "skill_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "skills.id"
+      },
+      {
+        "name": "version",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "sha256",
+        "type": "char(64)",
+        "nullable": false
+      },
+      {
+        "name": "package_reference",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "capabilities",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "eval_reference",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(skill_id,version); keine Secrets in Bundles",
+    "lifecycle_class": "Systemkonfiguration",
+    "implemented": false
+  },
+  {
+    "table": "agent_skill_bindings",
+    "scope": "global",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "agent_version_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "agent_versions.id"
+      },
+      {
+        "name": "skill_version_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "skill_versions.id"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(agent_version_id,skill_version_id)",
+    "lifecycle_class": "Systemkonfiguration",
+    "implemented": false
+  },
+  {
+    "table": "company_agent_configs",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "agent_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "agent_definitions.id"
+      },
+      {
+        "name": "config",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "enabled",
+        "type": "boolean",
+        "nullable": false
+      },
+      {
+        "name": "allowed_tools",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,agent_id); nur strengere Grenzen als globale Baseline",
+    "lifecycle_class": "Systemkonfiguration",
+    "implemented": false
+  },
+  {
+    "table": "policy_rules",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "scope_kind",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "scope_id",
+        "type": "uuid",
+        "nullable": true
+      },
+      {
+        "name": "risk_class",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "autonomy",
+        "type": "smallint",
+        "nullable": false
+      },
+      {
+        "name": "allow_actions",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "deny_actions",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "limits",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "version",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "enabled",
+        "type": "boolean",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "autonomy 1..4; scoped ID per Trigger auf richtigen Objekttyp/Firma prüfen",
+    "lifecycle_class": "Berechtigungen",
+    "implemented": false
+  },
+  {
+    "table": "tasks",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "campaign_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "campaigns(organization_id,company_id,id)"
+      },
+      {
+        "name": "assignee_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "users.id"
+      },
+      {
+        "name": "kind",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "due_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "proof_asset_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "content_assets(organization_id,company_id,id)"
+      },
+      {
+        "name": "acceptance",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "kind human/agent/deterministic; menschlicher Abschluss benötigt Beleg/Bestätigung",
+    "lifecycle_class": "Aufgaben",
+    "implemented": false
+  },
+  {
+    "table": "task_dependencies",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "task_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "tasks(organization_id,company_id,id)"
+      },
+      {
+        "name": "depends_on_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "tasks(organization_id,company_id,id)"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(task_id,depends_on_id); task!=depends_on; DAG-Zyklus im Fachservice prüfen",
+    "lifecycle_class": "Aufgaben",
+    "implemented": false
+  },
+  {
+    "table": "jobs",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "task_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "tasks(organization_id,company_id,id)"
+      },
+      {
+        "name": "requester_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "users.id"
+      },
+      {
+        "name": "agent_version_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "agent_versions.id"
+      },
+      {
+        "name": "goal",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "priority",
+        "type": "smallint",
+        "nullable": false
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "input",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "output",
+        "type": "jsonb",
+        "nullable": true
+      },
+      {
+        "name": "policy_snapshot",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "deadline_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "cancel_requested_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "logical_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,logical_key); Zustände gemäß RUNTIME; JSON-Eingabeschema",
+    "lifecycle_class": "Aufträge",
+    "implemented": false
+  },
+  {
+    "table": "job_steps",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "job_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "jobs(organization_id,company_id,id)"
+      },
+      {
+        "name": "step_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "kind",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "depends_on",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "checkpoint",
+        "type": "jsonb",
+        "nullable": true
+      },
+      {
+        "name": "next_attempt_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "fencing_token",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "lease_until",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "lease_owner",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(job_id,step_key); index(state,next_attempt_at); keine mutable Agentenversion",
+    "lifecycle_class": "Aufträge",
+    "implemented": false
+  },
+  {
+    "table": "job_runs",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "job_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "jobs(organization_id,company_id,id)"
+      },
+      {
+        "name": "step_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "job_steps(organization_id,company_id,id)"
+      },
+      {
+        "name": "attempt",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "model_id",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "provider_request_id",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "input_tokens",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "output_tokens",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "usage",
+        "type": "jsonb",
+        "nullable": true
+      },
+      {
+        "name": "error_class",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "started_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "ended_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(step_id,attempt); tokenwerte>=0; große Payloads referenzieren",
+    "lifecycle_class": "Aufträge",
+    "implemented": false
+  },
+  {
+    "table": "context_snapshots",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "job_run_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "job_runs(organization_id,company_id,id)"
+      },
+      {
+        "name": "source_versions",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "permissions_digest",
+        "type": "char(64)",
+        "nullable": false
+      },
+      {
+        "name": "prompt_digest",
+        "type": "char(64)",
+        "nullable": false
+      },
+      {
+        "name": "token_count",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "redacted_reference",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "snapshot ohne Credentials; Löschereignisse invalidieren Referenzen",
+    "lifecycle_class": "Aufträge",
+    "implemented": false
+  },
+  {
+    "table": "schedules",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "task_template",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "cron_expression",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "timezone",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "next_fire_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "enabled",
+        "type": "boolean",
+        "nullable": false
+      },
+      {
+        "name": "policy_version",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,id,next_fire_at) via fire record; Berlin DST-Regel",
+    "lifecycle_class": "Aufgaben",
+    "implemented": false
+  },
+  {
+    "table": "schedule_fires",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "schedule_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "schedules(organization_id,company_id,id)"
+      },
+      {
+        "name": "intended_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "job_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "jobs(organization_id,company_id,id)"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(schedule_id,intended_at)",
+    "lifecycle_class": "Aufträge",
+    "implemented": false
+  },
+  {
+    "table": "approvals",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "job_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "jobs(organization_id,company_id,id)"
+      },
+      {
+        "name": "action_type",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "target_account",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "payload_digest",
+        "type": "char(64)",
+        "nullable": false
+      },
+      {
+        "name": "policy_version",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "max_amount_micros",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "currency",
+        "type": "char(3)",
+        "nullable": true
+      },
+      {
+        "name": "expires_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "requester_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "users.id"
+      },
+      {
+        "name": "decision_by",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "users.id"
+      },
+      {
+        "name": "decided_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "state pending/approved/rejected/expired/revoked/consumed; Genehmigerrecht beim Vollzug erneut prüfen",
+    "lifecycle_class": "Berechtigungen",
+    "implemented": false
+  },
+  {
+    "table": "integrations",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "provider",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "external_account_id",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "auth_kind",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "secret_reference",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "granted_scopes",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "capabilities",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "last_success_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "verified_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "api_version",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,provider,external_account_id); keine Token im JSON",
+    "lifecycle_class": "Integrationen",
+    "implemented": false
+  },
+  {
+    "table": "oauth_transactions",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "integration_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "integrations(organization_id,company_id,id)"
+      },
+      {
+        "name": "state_digest",
+        "type": "char(64)",
+        "nullable": false
+      },
+      {
+        "name": "pkce_secret_reference",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "initiated_by",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "users.id"
+      },
+      {
+        "name": "expires_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "used_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(state_digest); Einmalverwendung",
+    "lifecycle_class": "Integrationen",
+    "implemented": false
+  },
+  {
+    "table": "external_actions",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "integration_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "integrations(organization_id,company_id,id)"
+      },
+      {
+        "name": "job_step_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "job_steps(organization_id,company_id,id)"
+      },
+      {
+        "name": "approval_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "approvals(organization_id,company_id,id)"
+      },
+      {
+        "name": "logical_operation_id",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "operation",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "target_account",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "payload_digest",
+        "type": "char(64)",
+        "nullable": false
+      },
+      {
+        "name": "provider_id",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "response_reference",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,logical_operation_id); intended/submitted/confirmed/failed/unknown_outcome/reconciled",
+    "lifecycle_class": "Integrationen",
+    "implemented": false
+  },
+  {
+    "table": "inbox_events",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "integration_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "integrations(organization_id,company_id,id)"
+      },
+      {
+        "name": "event_id",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "event_type",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "aggregate_id",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "aggregate_version",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "payload",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "verified_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "processed_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(integration_id,event_id); payload nach Größen-/Schemafilter",
+    "lifecycle_class": "Integrationen",
+    "implemented": false
+  },
+  {
+    "table": "outbox_events",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "event_id",
+        "type": "uuid",
+        "nullable": false
+      },
+      {
+        "name": "event_type",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "aggregate_id",
+        "type": "uuid",
+        "nullable": false
+      },
+      {
+        "name": "aggregate_version",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "payload",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "available_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "delivered_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "attempts",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(event_id); index(delivered_at,available_at)",
+    "lifecycle_class": "Integrationen",
+    "implemented": false
+  },
+  {
+    "table": "contacts",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "kind",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "display_name",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "email_ciphertext",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "email_lookup_digest",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "phone_ciphertext",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "source_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "knowledge_sources(organization_id,company_id,id)"
+      },
+      {
+        "name": "processing_basis",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "lifecycle_state",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "email_lookup_digest HMAC mit Companysalt; keine firmenübergreifende Deduplizierung",
+    "lifecycle_class": "Kontakte",
+    "implemented": false
+  },
+  {
+    "table": "contact_permissions",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "contact_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "contacts(organization_id,company_id,id)"
+      },
+      {
+        "name": "channel",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "purpose",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "basis",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "evidence_reference",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "captured_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "expires_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "withdrawn_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "status documented/withdrawn/unverified; Basis allein reicht nicht für Versand",
+    "lifecycle_class": "Kontakte",
+    "implemented": false
+  },
+  {
+    "table": "suppression_entries",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "channel",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "recipient_digest",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "reason",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "effective_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "evidence_reference",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,channel,recipient_digest); nur erforderlicher Sperrnachweis bleibt",
+    "lifecycle_class": "Sperrliste",
+    "implemented": false
+  },
+  {
+    "table": "leads",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "contact_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "contacts(organization_id,company_id,id)"
+      },
+      {
+        "name": "campaign_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "campaigns(organization_id,company_id,id)"
+      },
+      {
+        "name": "tracking_link_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "tracking_links(organization_id,company_id,id)"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "request",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "assigned_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "users.id"
+      },
+      {
+        "name": "source_kind",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "dedupe_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,dedupe_key); status new/reviewed/qualified/disqualified/converted/closed",
+    "lifecycle_class": "Leads",
+    "implemented": false
+  },
+  {
+    "table": "lead_scores",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "lead_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "leads(organization_id,company_id,id)"
+      },
+      {
+        "name": "scoring_version",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "score",
+        "type": "smallint",
+        "nullable": true
+      },
+      {
+        "name": "coverage",
+        "type": "numeric(5,4)",
+        "nullable": false
+      },
+      {
+        "name": "reasons",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "missing_fields",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "reviewed_by",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "users.id"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "score 0..100 oder null; coverage 0..1; unveränderlicher Bewertungssnapshot",
+    "lifecycle_class": "Leads",
+    "implemented": false
+  },
+  {
+    "table": "opportunities",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "lead_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "leads(organization_id,company_id,id)"
+      },
+      {
+        "name": "stage",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "expected_value_micros",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "currency",
+        "type": "char(3)",
+        "nullable": true
+      },
+      {
+        "name": "owner_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "users.id"
+      },
+      {
+        "name": "outcome_reason",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "stage open/qualified/quote_requested/won/lost; keine Umsatzbuchung",
+    "lifecycle_class": "Chancen",
+    "implemented": false
+  },
+  {
+    "table": "contact_activities",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "contact_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "contacts(organization_id,company_id,id)"
+      },
+      {
+        "name": "opportunity_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "opportunities(organization_id,company_id,id)"
+      },
+      {
+        "name": "kind",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "occurred_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "direction",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "external_action_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "external_actions(organization_id,company_id,id)"
+      },
+      {
+        "name": "summary",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "due_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "kind note/call/email/meeting/followup; Aktionen mit Versandbeleg verknüpfen",
+    "lifecycle_class": "Kontaktverlauf",
+    "implemented": false
+  },
+  {
+    "table": "commercial_references",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "opportunity_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "opportunities(organization_id,company_id,id)"
+      },
+      {
+        "name": "system_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "external_id",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "object_type",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "object_version",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "source_updated_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "values_snapshot",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "test_data",
+        "type": "boolean",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,system_key,object_type,external_id); quote/order/invoice/payment/cost; kein zweites Rechnungsbuch",
+    "lifecycle_class": "Kaufmännische Referenzen",
+    "implemented": false
+  },
+  {
+    "table": "budgets",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "parent_budget_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "budgets(organization_id,company_id,id)"
+      },
+      {
+        "name": "scope_kind",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "scope_id",
+        "type": "uuid",
+        "nullable": true
+      },
+      {
+        "name": "category",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "currency",
+        "type": "char(3)",
+        "nullable": false
+      },
+      {
+        "name": "limit_micros",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "period_start",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "period_end",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "mode",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "limit>=0; end>start; scope und Hierarchie per Constrainttrigger; zyklusfrei",
+    "lifecycle_class": "Finanzen",
+    "implemented": false
+  },
+  {
+    "table": "budget_reservations",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "job_step_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "job_steps(organization_id,company_id,id)"
+      },
+      {
+        "name": "logical_operation_id",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "amount_micros",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "currency",
+        "type": "char(3)",
+        "nullable": false
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "provider_reference",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "reconciled_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,logical_operation_id); amount>=0; reserved/settled/released/unknown",
+    "lifecycle_class": "Finanzen",
+    "implemented": false
+  },
+  {
+    "table": "reservation_allocations",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "reservation_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "budget_reservations(organization_id,company_id,id)"
+      },
+      {
+        "name": "budget_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "budgets(organization_id,company_id,id)"
+      },
+      {
+        "name": "amount_micros",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(reservation_id,budget_id); gleiche Währung; dient Limitprüfung, nicht Kostenaddition",
+    "lifecycle_class": "Finanzen",
+    "implemented": false
+  },
+  {
+    "table": "cost_events",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "job_run_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "job_runs(organization_id,company_id,id)"
+      },
+      {
+        "name": "campaign_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "campaigns(organization_id,company_id,id)"
+      },
+      {
+        "name": "reservation_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "budget_reservations(organization_id,company_id,id)"
+      },
+      {
+        "name": "provider",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "provider_usage_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "category",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "amount_micros",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "currency",
+        "type": "char(3)",
+        "nullable": false
+      },
+      {
+        "name": "observed_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "original_amount",
+        "type": "numeric(20,6)",
+        "nullable": true
+      },
+      {
+        "name": "original_currency",
+        "type": "char(3)",
+        "nullable": true
+      },
+      {
+        "name": "fx_rate",
+        "type": "numeric(20,10)",
+        "nullable": true
+      },
+      {
+        "name": "fx_source",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,provider,provider_usage_key); accrued/confirmed/reversed; Gegenbuchung statt Mutation",
+    "lifecycle_class": "Finanzen",
+    "implemented": false
+  },
+  {
+    "table": "cost_allocations",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "cost_event_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "cost_events(organization_id,company_id,id)"
+      },
+      {
+        "name": "budget_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "budgets(organization_id,company_id,id)"
+      },
+      {
+        "name": "amount_micros",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(cost_event_id,budget_id); Budgethierarchie nicht als Gesamtausgabe mehrfach summieren",
+    "lifecycle_class": "Finanzen",
+    "implemented": false
+  },
+  {
+    "table": "metric_observations",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "campaign_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "campaigns(organization_id,company_id,id)"
+      },
+      {
+        "name": "channel_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "company_channels(organization_id,company_id,id)"
+      },
+      {
+        "name": "metric_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "value",
+        "type": "numeric(24,8)",
+        "nullable": true
+      },
+      {
+        "name": "unit",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "period_start",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "period_end",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "source_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "source_record_id",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "freshness",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "test_data",
+        "type": "boolean",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,source_key,source_record_id,metric_key); null=unbekannt",
+    "lifecycle_class": "Metriken",
+    "implemented": false
+  },
+  {
+    "table": "attribution_events",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "campaign_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "campaigns(organization_id,company_id,id)"
+      },
+      {
+        "name": "tracking_link_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "tracking_links(organization_id,company_id,id)"
+      },
+      {
+        "name": "lead_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "leads(organization_id,company_id,id)"
+      },
+      {
+        "name": "event_kind",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "occurred_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "evidence",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "consent_state",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "external_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,external_key); keine Fingerprints oder PII in URL",
+    "lifecycle_class": "Tracking",
+    "implemented": false
+  },
+  {
+    "table": "attribution_credits",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "commercial_reference_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "commercial_references(organization_id,company_id,id)"
+      },
+      {
+        "name": "campaign_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "campaigns(organization_id,company_id,id)"
+      },
+      {
+        "name": "model_version",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "weight",
+        "type": "numeric(8,7)",
+        "nullable": false
+      },
+      {
+        "name": "evidence",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "Summe Gewichte je Outcome/Modell <=1, Rest unattributed; keine Geldverdopplung",
+    "lifecycle_class": "Attribution",
+    "implemented": false
+  },
+  {
+    "table": "reports",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "kind",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "period_start",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "period_end",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "schema_version",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "content",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "source_versions",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "generated_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "test_data",
+        "type": "boolean",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "Readmodell neu berechenbar; Scope bleibt Firma",
+    "lifecycle_class": "Berichte",
+    "implemented": false
+  },
+  {
+    "table": "audit_logs",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "actor_kind",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "actor_id",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "action",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "subject_type",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "subject_id",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "outcome",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "correlation_id",
+        "type": "uuid",
+        "nullable": false
+      },
+      {
+        "name": "metadata",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "occurred_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "INSERT-only aus Fachservice; kein Klartextkontakt, Prompt oder Token",
+    "lifecycle_class": "Audit",
+    "implemented": false
+  },
+  {
+    "table": "evaluation_runs",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "candidate_type",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "candidate_reference",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "dataset_version",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "metrics",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "safety_pass",
+        "type": "boolean",
+        "nullable": false
+      },
+      {
+        "name": "approved_by",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "users.id"
+      },
+      {
+        "name": "evidence_reference",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "Testdaten isolieren; aktive Version nur bei bestandenen Gates ändern",
+    "lifecycle_class": "Qualität",
+    "implemented": false
+  },
+  {
+    "table": "service_principals",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "token_digest",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "scopes",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "expires_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "revoked_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(token_digest); Jarvis und kaufmännischer Adapter getrennte Identitäten",
+    "lifecycle_class": "Berechtigungen",
+    "implemented": false
+  },
+  {
+    "table": "data_lifecycle_requests",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "request_type",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "subject_reference",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "requested_by",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "verified_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "due_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "execution_evidence",
+        "type": "jsonb",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "export/erase/restrict; Identität und Verantwortlichkeit vor Vollzug prüfen",
+    "lifecycle_class": "Datenschutz",
+    "implemented": false
+  },
+  {
+    "table": "entitlements",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "plan_version_id",
+        "type": "uuid",
+        "nullable": true,
+        "reference": "plan_versions.id"
+      },
+      {
+        "name": "feature_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "quantity_limit",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "valid_from",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "valid_until",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,feature_key,valid_from); Pilot ohne Rechnung verwendbar",
+    "lifecycle_class": "Produktrechte",
+    "implemented": false
+  },
+  {
+    "table": "plan_versions",
+    "scope": "global",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "plan_code",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "version",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "service_model",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "components",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(plan_code,version); draft/validated/retired; produktive Tarife erst M4",
+    "lifecycle_class": "Tarifkonfiguration",
+    "implemented": false
+  },
+  {
+    "table": "usage_meters",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "meter_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "logical_event_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "quantity",
+        "type": "numeric(20,6)",
+        "nullable": false
+      },
+      {
+        "name": "unit",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "occurred_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "evidence_reference",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,meter_key,logical_event_key); append-only; keine produktive Rechnung in M1",
+    "lifecycle_class": "Verbrauch",
+    "implemented": false
+  },
+  {
+    "table": "idempotency_records",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "principal_id",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "route_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "request_key",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "request_digest",
+        "type": "char(64)",
+        "nullable": false
+      },
+      {
+        "name": "response_reference",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "expires_at",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(organization_id,company_id,id); UNIQUE(company_id,principal_id,route_key,request_key); in_progress/completed/unknown; gleicher Key mit anderem Digest = 409",
+    "lifecycle_class": "Integrationen",
+    "implemented": false
+  },
+  {
+    "table": "external_object_mappings",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "integration_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "integrations(organization_id,company_id,id)"
+      },
+      {
+        "name": "object_type",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "local_object_id",
+        "type": "uuid",
+        "nullable": false
+      },
+      {
+        "name": "external_id",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "source_of_truth",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "source_version",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "field_ownership",
+        "type": "jsonb",
+        "nullable": false
+      },
+      {
+        "name": "last_synced_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(company_id,integration_id,object_type,external_id); UNIQUE(company_id,integration_id,object_type,local_object_id); Objekttyp und lokale ID per Fachservice/Constrainttrigger prüfen",
+    "lifecycle_class": "Integrationen",
+    "implemented": false
+  },
+  {
+    "table": "organization_budget_limits",
+    "scope": "org",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "category",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "currency",
+        "type": "char(3)",
+        "nullable": false
+      },
+      {
+        "name": "limit_micros",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "period_start",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "period_end",
+        "type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "name": "mode",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(organization_id,id); limit_micros>=0; period_end>period_start; nur explizites organization.budget.manage darf erhöhen; keine Firmeninhalte durch Orgrolle offenlegen",
+    "lifecycle_class": "Finanzen",
+    "implemented": false
+  },
+  {
+    "table": "organization_reservation_allocations",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "organization_budget_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organization_budget_limits(organization_id,id)"
+      },
+      {
+        "name": "reservation_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "budget_reservations(organization_id,company_id,id)"
+      },
+      {
+        "name": "amount_micros",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(organization_budget_id,reservation_id); gleiche Buchungswährung; limitzeile und Firmenbudgets in derselben Transaktion sperren",
+    "lifecycle_class": "Finanzen",
+    "implemented": false
+  },
+  {
+    "table": "organization_cost_allocations",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "organization_budget_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organization_budget_limits(organization_id,id)"
+      },
+      {
+        "name": "cost_event_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "cost_events(organization_id,company_id,id)"
+      },
+      {
+        "name": "amount_micros",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(organization_budget_id,cost_event_id); reine Limitzuordnung, keine zweite Ausgabe",
+    "lifecycle_class": "Finanzen",
+    "implemented": false
+  },
+  {
+    "table": "webhook_deliveries",
+    "scope": "company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true
+      },
+      {
+        "name": "organization_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "organizations.id"
+      },
+      {
+        "name": "company_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "companies(organization_id,id)"
+      },
+      {
+        "name": "outbox_event_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "outbox_events(organization_id,company_id,id)"
+      },
+      {
+        "name": "integration_id",
+        "type": "uuid",
+        "nullable": false,
+        "reference": "integrations(organization_id,company_id,id)"
+      },
+      {
+        "name": "attempt",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "next_attempt_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "http_status",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "last_error_class",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "acknowledged_at",
+        "type": "timestamptz",
+        "nullable": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "row_version",
+        "type": "bigint",
+        "nullable": false,
+        "default": 1
+      }
+    ],
+    "constraints": "UNIQUE(outbox_event_id,integration_id,attempt); pending/acknowledged/retry/dead_letter; pro Empfänger eigener Zustellstand",
+    "lifecycle_class": "Integrationen",
+    "implemented": false
+  }
+]

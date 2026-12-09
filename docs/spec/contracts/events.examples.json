@@ -1,0 +1,409 @@
+[
+  {
+    "id": "10000000-0000-4000-8000-000000000001",
+    "schemaVersion": "1.0",
+    "type": "lead.created",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "leadId": "00000000-0000-4000-8000-000000000001",
+      "sourceKind": "synthetic-example"
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000002",
+    "schemaVersion": "1.0",
+    "type": "lead.qualified",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "leadId": "00000000-0000-4000-8000-000000000001",
+      "scoringVersion": "synthetic-example",
+      "reasons": [
+        "test-evidence"
+      ]
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000003",
+    "schemaVersion": "1.0",
+    "type": "quote.requested",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "opportunityId": "00000000-0000-4000-8000-000000000001",
+      "requestId": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000004",
+    "schemaVersion": "1.0",
+    "type": "quote.created",
+    "source": "Kaufmännisches OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "quoteId": "synthetic-example",
+      "opportunityId": "00000000-0000-4000-8000-000000000001",
+      "netAmount": {
+        "amountMicros": "100000000",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000005",
+    "schemaVersion": "1.0",
+    "type": "order.won",
+    "source": "Kaufmännisches OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "orderId": "synthetic-example",
+      "opportunityId": "00000000-0000-4000-8000-000000000001",
+      "netAmount": {
+        "amountMicros": "100000000",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000006",
+    "schemaVersion": "1.0",
+    "type": "order.lost",
+    "source": "Kaufmännisches OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "orderId": "synthetic-example",
+      "opportunityId": "00000000-0000-4000-8000-000000000001",
+      "reason": "synthetic-example"
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000007",
+    "schemaVersion": "1.0",
+    "type": "invoice.issued",
+    "source": "Kaufmännisches OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "invoiceId": "synthetic-example",
+      "orderId": "synthetic-example",
+      "netAmount": {
+        "amountMicros": "100000000",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000008",
+    "schemaVersion": "1.0",
+    "type": "payment.received",
+    "source": "Kaufmännisches OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "paymentId": "synthetic-example",
+      "invoiceId": "synthetic-example",
+      "amount": {
+        "amountMicros": "100000000",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000009",
+    "schemaVersion": "1.0",
+    "type": "order.costs.updated",
+    "source": "Kaufmännisches OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "orderId": "synthetic-example",
+      "directCosts": {
+        "amountMicros": "100000000",
+        "currency": "EUR"
+      },
+      "complete": true
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000010",
+    "schemaVersion": "1.0",
+    "type": "campaign.created",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "campaignId": "00000000-0000-4000-8000-000000000001",
+      "briefVersion": 1
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000011",
+    "schemaVersion": "1.0",
+    "type": "campaign.completed",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "campaignId": "00000000-0000-4000-8000-000000000001",
+      "reportId": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000012",
+    "schemaVersion": "1.0",
+    "type": "asset.version.created",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "assetId": "00000000-0000-4000-8000-000000000001",
+      "versionId": "00000000-0000-4000-8000-000000000001",
+      "sha256": "synthetic-example"
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000013",
+    "schemaVersion": "1.0",
+    "type": "approval.requested",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "approvalId": "00000000-0000-4000-8000-000000000001",
+      "payloadDigest": "synthetic-example"
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000014",
+    "schemaVersion": "1.0",
+    "type": "approval.decided",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "approvalId": "00000000-0000-4000-8000-000000000001",
+      "decision": "synthetic-example"
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000015",
+    "schemaVersion": "1.0",
+    "type": "job.created",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "jobId": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000016",
+    "schemaVersion": "1.0",
+    "type": "job.completed",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "jobId": "00000000-0000-4000-8000-000000000001",
+      "evidence": [
+        "test-evidence"
+      ]
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000017",
+    "schemaVersion": "1.0",
+    "type": "job.failed",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "jobId": "00000000-0000-4000-8000-000000000001",
+      "errorClass": "synthetic-example"
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000018",
+    "schemaVersion": "1.0",
+    "type": "cost.recorded",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "costEventId": "00000000-0000-4000-8000-000000000001",
+      "amount": {
+        "amountMicros": "100000000",
+        "currency": "EUR"
+      },
+      "category": "synthetic-example"
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000019",
+    "schemaVersion": "1.0",
+    "type": "budget.threshold.reached",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "budgetId": "00000000-0000-4000-8000-000000000001",
+      "percentage": 80
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000020",
+    "schemaVersion": "1.0",
+    "type": "publication.confirmed",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "actionId": "00000000-0000-4000-8000-000000000001",
+      "providerId": "synthetic-example",
+      "url": "synthetic-example"
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000021",
+    "schemaVersion": "1.0",
+    "type": "report.ready",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "reportId": "00000000-0000-4000-8000-000000000001",
+      "reportKind": "synthetic-example"
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000022",
+    "schemaVersion": "1.0",
+    "type": "privacy.request.completed",
+    "source": "Marketing OS",
+    "organizationId": "20000000-0000-4000-8000-000000000001",
+    "companyId": "30000000-0000-4000-8000-000000000001",
+    "aggregateId": "synthetic-aggregate-1",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-09T12:00:00Z",
+    "correlationId": "40000000-0000-4000-8000-000000000001",
+    "testData": true,
+    "data": {
+      "requestId": "00000000-0000-4000-8000-000000000001",
+      "evidence": [
+        "test-evidence"
+      ]
+    }
+  }
+]

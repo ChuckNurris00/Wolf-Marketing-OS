@@ -1,0 +1,1575 @@
+[
+  {
+    "id": "DEV-001",
+    "phase": "M0",
+    "title": "Bestand und Rechte inventarisieren",
+    "description": "Git-Workspace, vorhandene Skills und freigegebene Tools rein lesend prüfen; vorhandene Dateien nicht überschreiben.",
+    "dependencies": [],
+    "requirements": [
+      "N-020"
+    ],
+    "effort_days": 1,
+    "components": [
+      "PROJECT_STATUS.md",
+      "SKILL_REGISTRY.md",
+      "INTEGRATION_REGISTRY.md"
+    ],
+    "acceptance": "Bestandsbericht mit echten Pfaden/Hashes und offenem Zugriff statt Vermutung",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "Relevante N-/F-Tests gemäß Anforderungen"
+    ],
+    "risks": "Echte Zugänge und Cloudkosten nur nach konkreter Freigabe; lokale Arbeit bleibt möglich."
+  },
+  {
+    "id": "DEV-002",
+    "phase": "M0",
+    "title": "Eigenständiges Repository und reproduzierbares Gerüst",
+    "description": "Separates Projekt, Node/Packageversionen pinnen, Lockfile, Build-/Typprüfung und Vertragsvalidator vorbereiten. Keine Cloudressource kaufen.",
+    "dependencies": [
+      "DEV-001"
+    ],
+    "requirements": [
+      "F-032",
+      "N-014",
+      "N-016"
+    ],
+    "effort_days": 2,
+    "components": [
+      "apps/web",
+      "apps/worker",
+      "packages/contracts",
+      "CI"
+    ],
+    "acceptance": "Lokaler Build aus sauberem Checkout; keine echten Schlüssel; keine bestehenden Firmenprojekte geändert",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "Relevante N-/F-Tests gemäß Anforderungen"
+    ],
+    "risks": "Echte Zugänge und Cloudkosten nur nach konkreter Freigabe; lokale Arbeit bleibt möglich."
+  },
+  {
+    "id": "DEV-003",
+    "phase": "M1",
+    "title": "Isoliertes Datenfundament als erste Lieferung integrieren",
+    "description": "Nach N-001/N-002 den kleinen M1-Schemakern migrieren, synthetische Firmen anlegen und serverseitig getrennt lesen.",
+    "dependencies": [
+      "DEV-201",
+      "DEV-202",
+      "DEV-206"
+    ],
+    "requirements": [
+      "N-001",
+      "N-002",
+      "N-006"
+    ],
+    "effort_days": 1,
+    "components": [
+      "DB-Migrationen",
+      "Auth",
+      "Memberships"
+    ],
+    "acceptance": "Positiver/fremder Firmenzugriff und zusammengesetzte FKs belegt",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "Relevante N-/F-Tests gemäß Anforderungen"
+    ],
+    "risks": "Echte Zugänge und Cloudkosten nur nach konkreter Freigabe; lokale Arbeit bleibt möglich."
+  },
+  {
+    "id": "DEV-004",
+    "phase": "M1",
+    "title": "Runtime-Spike unter Absturz und Parallelität",
+    "description": "Lease, Idempotenz, unknown_outcome und Reservierung mit kontrolliertem Stubprovider tatsächlich ausführen.",
+    "dependencies": [
+      "DEV-203",
+      "DEV-204",
+      "DEV-205"
+    ],
+    "requirements": [
+      "N-003",
+      "N-004",
+      "N-005"
+    ],
+    "effort_days": 1,
+    "components": [
+      "Worker",
+      "Queue",
+      "Policy"
+    ],
+    "acceptance": "Crash nach angenommenem Seiteneffekt; kein zweiter Effekt; 20 Reservierungen halten Deckel",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "Relevante N-/F-Tests gemäß Anforderungen"
+    ],
+    "risks": "Echte Zugänge und Cloudkosten nur nach konkreter Freigabe; lokale Arbeit bleibt möglich."
+  },
+  {
+    "id": "DEV-005",
+    "phase": "M1",
+    "title": "Daimlerstraßen-Vertikalschnitt integrieren",
+    "description": "Briefing, Flyerexport, Landingpagevorschau, QR/Formular, menschliche Aufgabe, Score und Messansicht zusammenführen.",
+    "dependencies": [
+      "DEV-003",
+      "DEV-004",
+      "DEV-109",
+      "DEV-110",
+      "DEV-111",
+      "DEV-122",
+      "DEV-125"
+    ],
+    "requirements": [
+      "F-009",
+      "F-010",
+      "F-011",
+      "F-022",
+      "F-025"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Web",
+      "Content",
+      "Forms",
+      "Analytics"
+    ],
+    "acceptance": "T-P001 bis T-P010 an einem realen Ablauf mit synthetischen Kontakten durchlaufen",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-P001..010"
+    ],
+    "risks": "Echte Zugänge und Cloudkosten nur nach konkreter Freigabe; lokale Arbeit bleibt möglich."
+  },
+  {
+    "id": "DEV-006",
+    "phase": "M1",
+    "title": "Pilotabnahme und prüfbares Freigabepaket",
+    "description": "Staging-Evidence, Restoreübung, echte begrenzte Provider-Smokes, Kampagnenversionen und konkrete Liveentscheidung vorbereiten.",
+    "dependencies": [
+      "DEV-005",
+      "DEV-209",
+      "DEV-210",
+      "DEV-214"
+    ],
+    "requirements": [
+      "N-009",
+      "N-010",
+      "N-014",
+      "N-017"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Releasebelege",
+      "Freigaben",
+      "Betriebsrunbook"
+    ],
+    "acceptance": "Keine Livefreigabe ohne passende Evidenz; noch fehlende Credentials nur als konkrete Blockade",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "Relevante N-/F-Tests gemäß Anforderungen"
+    ],
+    "risks": "Echte Zugänge und Cloudkosten nur nach konkreter Freigabe; lokale Arbeit bleibt möglich."
+  },
+  {
+    "id": "DEV-101",
+    "phase": "M1",
+    "title": "KI-Onboarding",
+    "description": "Aus Stammdaten, verifizierter Website und freigegebenen Quellen einen versionierten Unternehmensentwurf mit Fakten, Annahmen und Quellen erzeugen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-104",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-001"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Website-Timeout und widersprüchliche Quellen erzeugen offene Fragen; ohne Bestätigung wird keine Annahme als Fakt gespeichert.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F001"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-102",
+    "phase": "M2",
+    "title": "Dynamische Strategie",
+    "description": "Strategieversionen, Reviewtermine und Änderungsvorschläge mit Zielbezug verwalten.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-101",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-002"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Eine wesentliche Positionierungsänderung bleibt bis zur Eigentümerfreigabe ein Vorschlag; alte Version bleibt abrufbar.",
+    "priority": "P1",
+    "status": "backlog",
+    "tests": [
+      "T-F002"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-103",
+    "phase": "M2",
+    "title": "Marketingsteuerung",
+    "description": "Kanalprioritäten anhand dokumentierter Ziele, Kapazität und Messdaten empfehlen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-125",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-003"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Bei fehlenden Abschlussdaten steht Datenlage unzureichend; keine automatische Budgeterhöhung.",
+    "priority": "P1",
+    "status": "backlog",
+    "tests": [
+      "T-F003"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-104",
+    "phase": "M1",
+    "title": "Unternehmensgedächtnis",
+    "description": "Wissen nach Unternehmen, Herkunft, Gültigkeit, Vertraulichkeit und bestätigtem Status abrufen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-004"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Ein gesperrtes Dokument eines anderen Unternehmens erscheint weder in Suche noch im Modellkontext.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F004"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-105",
+    "phase": "M1",
+    "title": "Managementdashboard",
+    "description": "Unternehmensbezogene und berechtigte übergreifende Kennzahlen mit Zeitraum und Datenstand anzeigen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-125",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-005"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Ein Unternehmen ohne Umsatzeingang zeigt unbekannt statt 0; Aggregation umfasst ausschließlich sichtbare Unternehmen.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F005"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-106",
+    "phase": "M1",
+    "title": "Vernetzte Navigation",
+    "description": "Kanäle, Kampagnen und Abteilungen über dieselben IDs und eine explizite Unternehmensauswahl erschließen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-105",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-006"
+    ],
+    "effort_days": 1,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Ein Wechsel zwischen drei Ansichten verändert weder Kampagnen-ID noch Berechtigungsumfang.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F006"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-107",
+    "phase": "M1",
+    "title": "KI-Kommandozentrale",
+    "description": "Chatnachricht, sichere Uploads und später Sprache in einen prüfbaren Plan und persistente Aufträge umsetzen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-117",
+      "DEV-120",
+      "DEV-201",
+      "DEV-202",
+      "DEV-203",
+      "DEV-204",
+      "DEV-205"
+    ],
+    "requirements": [
+      "F-007"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "M1-Textauftrag erzeugt gespeicherte Schritte; M2-Spracherfassung benötigt Bestätigung des Transkripts vor externen Aktionen.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F007"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-108",
+    "phase": "M1",
+    "title": "Kontrollzentrum",
+    "description": "Läufe, Kosten, Artefakte, Entscheidungen und Pause/Abbruch über gespeicherte Zustände bedienen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-201",
+      "DEV-202",
+      "DEV-203",
+      "DEV-204",
+      "DEV-205"
+    ],
+    "requirements": [
+      "F-008"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Nach Browserneustart sind derselbe Lauf und sein Ergebnis sichtbar; abgebrochene Jobs starten keine neuen Toolaufrufe.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F008"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-109",
+    "phase": "M1",
+    "title": "Kampagneninitiierung",
+    "description": "Manuelle Briefings, Zielaufträge und spätere proaktive Kampagnenvorschläge erfassen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-104",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-009"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Manueller Start funktioniert in M1; proaktiver Vorschlag in M2 benötigt dieselben Policy- und Budgetprüfungen.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F009"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-110",
+    "phase": "M1",
+    "title": "Kampagnenorchestrierung",
+    "description": "Versionierten Aufgaben-DAG mit Kanalzuordnung, Abhängigkeiten und menschlichen Arbeitsschritten ausführen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-109",
+      "DEV-201",
+      "DEV-202",
+      "DEV-203",
+      "DEV-204",
+      "DEV-205"
+    ],
+    "requirements": [
+      "F-010"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Flyerverteilung ist eine Mitarbeiteraufgabe mit Beleg und wird niemals durch eine KI-Antwort als erledigt markiert.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F010"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-111",
+    "phase": "M1",
+    "title": "Creative-Produktion",
+    "description": "Assets mit Upload, Version, Herkunft, Nutzungsrechten, Prüfung und freigegebenem Export produzieren.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-110",
+      "DEV-201",
+      "DEV-202",
+      "DEV-203",
+      "DEV-204",
+      "DEV-205"
+    ],
+    "requirements": [
+      "F-011"
+    ],
+    "effort_days": 4,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "M1-Flyer wird als tatsächlich lesbare Datei exportiert; M2-Medienprovider speichern echte Provider-ID und Produktionskosten.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F011"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-112",
+    "phase": "M2",
+    "title": "Lernende Kampagnen",
+    "description": "Varianten, Zuteilung, primäre Kennzahl, Beobachtungszeitraum und Ergebnis als Experiment speichern.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-125",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-012"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Ohne ausreichende Daten gibt es kein Gewinneretikett; bestätigte Erkenntnis enthält Einschränkungen.",
+    "priority": "P1",
+    "status": "backlog",
+    "tests": [
+      "T-F012"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-113",
+    "phase": "M2",
+    "title": "Kanalökosystem",
+    "description": "Kanaldefinitionen über versionierte Konfigurationsschemata und freigegebene Adapter registrieren.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-114",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-013"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Neuer manueller Kanal erfordert keine Änderung an Kern-Tabellen; beliebiger JavaScript-Code kann nicht eingeschleust werden.",
+    "priority": "P1",
+    "status": "backlog",
+    "tests": [
+      "T-F013"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-114",
+    "phase": "M1",
+    "title": "Kanal-Arbeitsbereiche",
+    "description": "Strategie, Kalender, Content, Aufgaben, Kennzahlen und Verbindung pro aktiviertem Kanal darstellen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-109",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-014"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Printbereich funktioniert ohne Social-Token; unbelegte Integrationen sind als nicht verbunden sichtbar.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F014"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-115",
+    "phase": "M2",
+    "title": "Programmauswahl und Scout",
+    "description": "Werkzeugauswahl aus zugelassener Registry begründen und zeitlich begrenzte Toolreviews planen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-201",
+      "DEV-202",
+      "DEV-203",
+      "DEV-204",
+      "DEV-205"
+    ],
+    "requirements": [
+      "F-015"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Ein Rechercheergebnis kann keine Integration installieren oder neue Berechtigungen vergeben.",
+    "priority": "P1",
+    "status": "backlog",
+    "tests": [
+      "T-F015"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-116",
+    "phase": "M2",
+    "title": "Operations Management",
+    "description": "Wiederkehrende Aufgaben und Kalender mit Kapazität, Ruhezeiten und Reviewversionen verwalten.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-110",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-016"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Eine Terminserie über die Berliner Zeitumstellung erzeugt pro geplantem Zeitpunkt genau einen logischen Auftrag.",
+    "priority": "P1",
+    "status": "backlog",
+    "tests": [
+      "T-F016"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-117",
+    "phase": "M1",
+    "title": "KI-Organisation",
+    "description": "Geteilte Agentenrollen mit unternehmensbezogener Konfiguration und dynamischen Auftragszuweisungen nutzen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-201",
+      "DEV-202",
+      "DEV-203",
+      "DEV-204",
+      "DEV-205"
+    ],
+    "requirements": [
+      "F-017"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Dasselbe Agentenprofil bearbeitet zwei Firmen mit getrennten Kontexten, Tokens und Werkzeugzugängen.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F017"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-118",
+    "phase": "M3",
+    "title": "Organisationsentwicklung",
+    "description": "Agenten- und Skillversionen über Evals, Staging und Rollback verbessern.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-117",
+      "DEV-119",
+      "DEV-201",
+      "DEV-202",
+      "DEV-203",
+      "DEV-204",
+      "DEV-205"
+    ],
+    "requirements": [
+      "F-018"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Kandidat mit schlechterem Sicherheits-Eval kann nicht zur aktiven Version werden; vorhandene Jobs bleiben gepinnt.",
+    "priority": "P1",
+    "status": "backlog",
+    "tests": [
+      "T-F018"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-119",
+    "phase": "M1",
+    "title": "Qualitätsmanagement",
+    "description": "Deterministische Prüfungen, risikobezogene unabhängige Reviews und menschliche Entscheidungen kombinieren.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-111",
+      "DEV-201",
+      "DEV-202",
+      "DEV-203",
+      "DEV-204",
+      "DEV-205"
+    ],
+    "requirements": [
+      "F-019"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Ein Creative mit unbelegtem Leistungsversprechen bleibt gesperrt; Autor kann seine eigene notwendige Freigabe nicht ersetzen.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F019"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-120",
+    "phase": "M1",
+    "title": "KI-Ressourcenmanagement",
+    "description": "Modellrouting, Kontextlimits, Reservierung, reale Nutzungsbelege und Ausgabenstopps durchsetzen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-201",
+      "DEV-202",
+      "DEV-203",
+      "DEV-204",
+      "DEV-205"
+    ],
+    "requirements": [
+      "F-020"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Zwei gleichzeitige Aufträge können ein gemeinsames Restbudget nicht doppelt reservieren.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F020"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-121",
+    "phase": "M1",
+    "title": "Modulares Sales OS",
+    "description": "Vertriebsfähigkeiten je Unternehmen als explizite Feature- und Policy-Konfiguration aktivieren.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-021"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Wolf Smart Energy darf klassifizieren und priorisieren, jedoch keine Kundennachricht oder bindendes Angebot ausführen.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F021"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-122",
+    "phase": "M1",
+    "title": "Leadmanagement",
+    "description": "Erklärbares Scoring mit Version, fehlenden Eingaben und Outcomes speichern; spätere Kandidaten offline evaluieren.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-121",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-022"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Lead ohne Dachangabe verliert keine Punkte allein wegen fehlender Daten; Änderungen am Scoring brauchen einen versionierten Vergleich.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F022"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-123",
+    "phase": "M3",
+    "title": "Akquisesystem",
+    "description": "Recherche, Potenzialanalyse und rechtlich freigegebene Kontaktsequenzen mit Sperrlisten unterstützen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-122",
+      "DEV-124",
+      "DEV-201",
+      "DEV-202",
+      "DEV-203",
+      "DEV-204",
+      "DEV-205"
+    ],
+    "requirements": [
+      "F-023"
+    ],
+    "effort_days": 4,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Öffentliche E-Mail-Adresse allein erlaubt keinen Versand; Widerspruch blockiert auch bereits geplante Follow-ups.",
+    "priority": "P1",
+    "status": "backlog",
+    "tests": [
+      "T-F023"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-124",
+    "phase": "M1",
+    "title": "CRM und kaufmännische Anbindung",
+    "description": "Kontakte, Leads, Chancen und externe Referenzen mit festgelegter Datenhoheit synchronisieren.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-024"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Erneuter Empfang desselben order.won-Ereignisses erzeugt weder einen zweiten Auftrag noch doppelten Umsatz.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F024"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-125",
+    "phase": "M1",
+    "title": "Unternehmenscontrolling",
+    "description": "Beobachtete Metriken und dokumentierte Attribution von Kosten, Leads und echten Geschäftsergebnissen berechnen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-124",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-025"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Auftragsvolumen, Nettoumsatz, Zahlung und Deckungsbeitrag sind getrennt; unbekannte Kosten verhindern eine Gewinnanzeige.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F025"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-126",
+    "phase": "M3",
+    "title": "Investitionsmanagement",
+    "description": "Beratenden und begrenzt autonomen Umschichtungsmodus mit Gesamtdeckel anbieten.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-125",
+      "DEV-120",
+      "DEV-201",
+      "DEV-202",
+      "DEV-203",
+      "DEV-204",
+      "DEV-205"
+    ],
+    "requirements": [
+      "F-026"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Umschichtung hält alle relevanten Limits ein und erhöht weder Organisations- noch Unternehmensgesamtbudget.",
+    "priority": "P1",
+    "status": "backlog",
+    "tests": [
+      "T-F026"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-127",
+    "phase": "M2",
+    "title": "Strategisches Management",
+    "description": "Ziele, Zeiträume, Szenarien und Frühwarnregeln mit Maßnahmen verknüpfen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-102",
+      "DEV-125",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-027"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Veraltete Daten werden markiert; Szenariowerte sind keine Ist-Kennzahlen.",
+    "priority": "P1",
+    "status": "backlog",
+    "tests": [
+      "T-F027"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-128",
+    "phase": "M1",
+    "title": "Digitaler CMSO und Jarvis",
+    "description": "Versionierte kompakte Berichte mit Belegen, Datenstand und erlaubtem Unternehmensumfang liefern.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-125",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-028"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Jarvis-Token für Firma A kann keinen Bericht von Firma B abrufen; ohne Jarvis funktioniert der Kern weiter.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F028"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-129",
+    "phase": "M4",
+    "title": "Hybrides Geschäftsmodell",
+    "description": "Self-Service-, Managed- und Full-Service-Zugriff über getrennte Rollenzuweisungen und Leistungsrechte vorbereiten.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-131",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-029"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Ein betreuender Mitarbeiter sieht nur ihm zugewiesene Kunden; Pilotbetrieb benötigt keine externe Rechnungsstellung.",
+    "priority": "P1",
+    "status": "backlog",
+    "tests": [
+      "T-F029"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-130",
+    "phase": "M4",
+    "title": "Hybride Vergütung",
+    "description": "Planversionen, Module, Verbrauchseinheiten und überprüfbare Erfolgsbezüge modellieren.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-129",
+      "DEV-120",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-030"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Abrechnungsrelevante Messereignisse sind dedupliziert; keine Produktivberechnung vor bestätigten Preisen und Vertragsregeln.",
+    "priority": "P1",
+    "status": "backlog",
+    "tests": [
+      "T-F030"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-131",
+    "phase": "M4",
+    "title": "Branchenübergreifende Skalierung",
+    "description": "Gemeinsamen Kern und validierte Branchenkonfiguration mit Mandantenkontingenten verwenden.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-113",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "F-031"
+    ],
+    "effort_days": 3,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Neue Firma wird per Konfiguration angelegt; ihr Start löst keine Kopie eines bestehenden Agententeams aus.",
+    "priority": "P1",
+    "status": "backlog",
+    "tests": [
+      "T-F031"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-132",
+    "phase": "M0",
+    "title": "Modulare Entwicklung",
+    "description": "Phasen und vertikale Lieferungen mit Anforderungen, Tests und nachgewiesenem Status führen.",
+    "dependencies": [
+      "DEV-002"
+    ],
+    "requirements": [
+      "F-032"
+    ],
+    "effort_days": 1,
+    "components": [
+      "Domänenservice",
+      "zugehörige UI",
+      "Vertrag und Evidenz"
+    ],
+    "acceptance": "Ein ungeprüftes oder rein visuelles Modul bleibt offen; jede der 32 Entscheidungen bleibt bis zur Abnahme verfolgbar.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-F032"
+    ],
+    "risks": "M1-Teilfunktion und spätere Zielabnahme separat ausweisen; relevante Integrations-/Rechts-/Datenabhängigkeit vor externen Aktionen prüfen."
+  },
+  {
+    "id": "DEV-201",
+    "phase": "M1",
+    "title": "Mandantenisolation",
+    "description": "Alle Tabellen, Storagepfade, Suchabfragen, Cache-Schlüssel, Queuejobs und Berichte strikt nach Organisation und Unternehmen isolieren.",
+    "dependencies": [
+      "DEV-002"
+    ],
+    "requirements": [
+      "N-001"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Mit fremder Org-ID, Company-ID oder Objekt-ID sind Lese- und Schreibzugriffe wirkungslos; Test umfasst dasselbe Org mit zwei Firmen.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N001"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-202",
+    "phase": "M1",
+    "title": "RBAC und Auth",
+    "description": "Owner, Admin, Operator, Reviewer, Analyst, Viewer, Service und menschliche Außendienstrollen serverseitig prüfen.",
+    "dependencies": [
+      "DEV-002"
+    ],
+    "requirements": [
+      "N-002"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Entzogene Mitgliedschaft wirkt beim nächsten Request und vor jedem Worker-Schreibvorgang; UI-Verstecken ersetzt keine Autorisierung.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N002"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-203",
+    "phase": "M1",
+    "title": "Persistente Runtime",
+    "description": "Jobs, Versuche, Schritte, Leases, externe Aktionen und Ergebnisse dauerhaft speichern.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "N-003"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Workerabsturz nach Providerannahme wird ohne blinde Neuveröffentlichung wiederaufgenommen; verlorene Lease beendet veraltete Writer.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N003"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-204",
+    "phase": "M1",
+    "title": "Freigaben",
+    "description": "Aktion, Zielkonto, Unternehmensscope, Inhaltsdigest, Limits, Ablauf und Policyversion verbindlich an Genehmigung binden.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "N-004"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Nach jeder Inhalts- oder Zieländerung ist die alte Freigabe unwirksam; wiederholter Klick führt maximal eine Aktion aus.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N004"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-205",
+    "phase": "M1",
+    "title": "Budgetkonsistenz",
+    "description": "Budgetreservierungen atomar über alle geltenden Dimensionen führen; unbekannte Nutzung bis Klärung reserviert halten.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "N-005"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Paralleltest mit 20 Requests überschreitet keinen Deckel; Doppelcallback verbucht keine zweite Ausgabe.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N005"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-206",
+    "phase": "M1",
+    "title": "Geheimnisse",
+    "description": "Secrets nur verschlüsselt in einem getrennten Secretstore referenzieren und nie in Modellkontext/Clientlogs ausgeben.",
+    "dependencies": [
+      "DEV-002"
+    ],
+    "requirements": [
+      "N-006"
+    ],
+    "effort_days": 1,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Build-, Browser- und Logscan enthält keinen API-Key; Rotation invalidiert alte Credentials.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N006"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-207",
+    "phase": "M1",
+    "title": "Nicht vertrauenswürdige Inhalte",
+    "description": "Externe Inhalte in Datenkanäle einschließen; Tool- und Datenzugriff durch Codepolicy begrenzen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "N-007"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Prompt-Injection in HTML/PDF/MCP-Antwort kann keine Rechte, Datenquellen, Domains oder Budgets ändern.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N007"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-208",
+    "phase": "M1",
+    "title": "Audit",
+    "description": "Alle risikorelevanten Entscheidungen und Zustandswechsel mit Actor, Zeit, Ergebnis und Version append-only protokollieren.",
+    "dependencies": [
+      "DEV-002"
+    ],
+    "requirements": [
+      "N-008"
+    ],
+    "effort_days": 1,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Operator kann Auditdaten weder ändern noch löschen; personenbezogene Inhalte werden durch Referenzen ersetzt.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N008"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-209",
+    "phase": "M1",
+    "title": "Datenschutzzyklus",
+    "description": "Export, Sperrung, Aufbewahrung, Löschung und Löschweitergabe pro Datenklasse umsetzen.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "N-009"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Export umfasst nur berechtigte Unternehmensdaten; gelöschter Kontakt bleibt nicht in Suche, Embedding, Berichtscache oder Anbieterdatei aktiv.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N009"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-210",
+    "phase": "M1",
+    "title": "Backup/Restore",
+    "description": "Datenbank und Objektdateien getrennt sichern und in isolierter Umgebung wiederherstellen.",
+    "dependencies": [
+      "DEV-002"
+    ],
+    "requirements": [
+      "N-010"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Pilot-RPO höchstens 24 h und RTO-Ziel 8 h werden durch Restoreübung belegt; Zielwerte sind kein Anbieter-SLA.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N010"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-211",
+    "phase": "M1",
+    "title": "Performance",
+    "description": "Für Pilot API-Lesen p95 <800 ms und Mutationen bis 202 p95 <1500 ms unter 25 aktiven Sitzungen anstreben.",
+    "dependencies": [
+      "DEV-002"
+    ],
+    "requirements": [
+      "N-011"
+    ],
+    "effort_days": 1,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Messung über 15 Minuten mit produktionsnahen synthetischen Daten; Modelllaufzeit separat, Leadanlage ohne Modell verfügbar.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N011"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-212",
+    "phase": "M1",
+    "title": "Barrierefreiheit",
+    "description": "Kernabläufe nach WCAG-2.2-AA-Ziel mit Tastatur, sichtbarem Fokus und textuellen Statuskennzeichen gestalten.",
+    "dependencies": [
+      "DEV-002"
+    ],
+    "requirements": [
+      "N-012"
+    ],
+    "effort_days": 1,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Anmelden, Kampagne prüfen und Lead bearbeiten funktionieren ohne Maus; Kontrastmessung und manueller Screenreader-Smoke dokumentiert.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N012"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-213",
+    "phase": "M1",
+    "title": "Beobachtbarkeit",
+    "description": "Korrelations-IDs, Heartbeat, Queuealter, Dead Letters, Fehlerklassen und Kostenabweichungen messen.",
+    "dependencies": [
+      "DEV-002"
+    ],
+    "requirements": [
+      "N-013"
+    ],
+    "effort_days": 1,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Worker ohne Heartbeat >120 s und ältester bereiter Job >5 min lösen sichtbare Störung aus; Authfehler bleiben von Retries ausgenommen.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N013"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-214",
+    "phase": "M1",
+    "title": "Umgebungstrennung",
+    "description": "Lokal, Staging und Produktion mit eigenen Credentials, Daten und Outboundregeln betreiben.",
+    "dependencies": [
+      "DEV-002"
+    ],
+    "requirements": [
+      "N-014"
+    ],
+    "effort_days": 1,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Staging kann keine Produktionstokens oder echten Empfänger adressieren; Preview lädt keine Produktionsdaten.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N014"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-215",
+    "phase": "M1",
+    "title": "APIs und Events",
+    "description": "Versionierte Verträge, Inbox/Outbox, Idempotenz, Signaturprüfung und Reihenfolgekontrolle verwenden.",
+    "dependencies": [
+      "DEV-002",
+      "DEV-201",
+      "DEV-202"
+    ],
+    "requirements": [
+      "N-015"
+    ],
+    "effort_days": 2,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Replay, falsche Signatur und veraltete Aggregatversion ändern keinen Fachdatensatz.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N015"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-216",
+    "phase": "M1",
+    "title": "Supply Chain",
+    "description": "Versionen/Lockfile pinnen, Secretscan und Abhängigkeitsprüfung mit risikobezogenen Gates pflegen.",
+    "dependencies": [
+      "DEV-002"
+    ],
+    "requirements": [
+      "N-016"
+    ],
+    "effort_days": 1,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Keine bekannte ausnutzbare kritische Schwachstelle im Releasepfad; Ausnahme enthält Verantwortlichen und Ablaufdatum.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N016"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-217",
+    "phase": "M1",
+    "title": "Echte Daten und Status",
+    "description": "Testdaten, simulierte Adapter, fehlende Werte und belegte Produktionsfähigkeiten eindeutig markieren.",
+    "dependencies": [
+      "DEV-002"
+    ],
+    "requirements": [
+      "N-017"
+    ],
+    "effort_days": 1,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Kein simuliertes Ergebnis erscheint in einer echten KPI oder mit Status produktiv; Planung gilt nicht als Implementierung.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N017"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-218",
+    "phase": "M1",
+    "title": "Wartbarkeit",
+    "description": "Domänenmodule mit eindeutigen Eigentümern und versionierten Schnittstellen betreiben.",
+    "dependencies": [
+      "DEV-002"
+    ],
+    "requirements": [
+      "N-018"
+    ],
+    "effort_days": 1,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Neue Kanaldefinition erfordert nur Registrierung und Adaptertests; keine direkten domänenfremden Tabellenwrites.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N018"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-219",
+    "phase": "M1",
+    "title": "Wirtschaftliche Portabilität",
+    "description": "Workflowzustand und Kerndaten in eigenen Tabellen halten; austauschbare Modell- und Integrationsadapter.",
+    "dependencies": [
+      "DEV-002"
+    ],
+    "requirements": [
+      "N-019"
+    ],
+    "effort_days": 1,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Anbieterwechsel kann an einem gespeicherten Step mit demselben fachlichen Auftrag ansetzen.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N019"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  },
+  {
+    "id": "DEV-220",
+    "phase": "M0",
+    "title": "Sitzungskontinuität",
+    "description": "Codezustand, Aufgaben, Entscheidungen, Tests und Übergabe im Repository nachführen.",
+    "dependencies": [
+      "DEV-001"
+    ],
+    "requirements": [
+      "N-020"
+    ],
+    "effort_days": 1,
+    "components": [
+      "Cross-cutting: Policy/DB/Runtime/CI"
+    ],
+    "acceptance": "Ein neuer Chat kann aus Bootstrapdateien genau den offenen Task und die fehlenden Nachweise bestimmen.",
+    "priority": "P0",
+    "status": "backlog",
+    "tests": [
+      "T-N020"
+    ],
+    "risks": "Negativfälle und Belege sind Pflicht; vorhandene Schutzmaßnahmen nur nach echter Prüfung wiederverwenden."
+  }
+]

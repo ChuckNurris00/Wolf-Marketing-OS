@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "companyId": "30000000-0000-4000-8000-000000000001",
+  "period": {
+    "from": "2026-12-08T23:00:00Z",
+    "to": "2026-12-09T23:00:00Z"
+  },
+  "generatedAt": "2026-12-09T12:00:00Z",
+  "dataQuality": "test",
+  "summary": "Synthetisches Schema-Beispiel. Die Anwendung ist noch nicht implementiert; keine echte Kampagne oder Umsatzmessung vorhanden.",
+  "metrics": [
+    {
+      "key": "qualified_leads",
+      "value": null,
+      "unit": "count",
+      "source": "not_connected",
+      "asOf": "2026-12-09T12:00:00Z"
+    }
+  ],
+  "decisions": [],
+  "blockers": [
+    "API-Zugang noch nicht nachgewiesen"
+  ],
+  "evidence": [
+    "PROJECT_STATUS.md"
+  ]
+}
