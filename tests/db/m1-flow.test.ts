@@ -48,7 +48,7 @@ describe("Bootstrap und Scope", () => {
   });
 
   it("falscher Bootstrap-Code wird abgelehnt", async () => {
-    await expect(asUser(db, ownerAuth, () => q(`select bootstrap_claim('falsch')`))).rejects.toThrow(/ungueltig/);
+    await expect(asUser(db, ownerAuth, () => q(`select bootstrap_claim('falsch')`))).rejects.toThrow(/ungültig/);
   });
 
   it("Bootstrap-Code macht den Nutzer zum Owner aller Pilotfirmen, nur einmal", async () => {
@@ -92,7 +92,7 @@ describe("Kampagne, Content, Freigabe, Veroeffentlichung", () => {
       const a = (await q(`select create_asset($1,'landingpage','LP',$2,$3) as id`, [campaignId, { headline: "Nur Titel" }, `bad-${run}`]))[0].id;
       const v = (await q(`select active_version_id from content_assets where id = $1`, [a]))[0].active_version_id;
       await q(`select request_approval($1,'landingpage.publish')`, [v]);
-    })).rejects.toThrow(/offene Pruefpunkte/);
+    })).rejects.toThrow(/offene Prüfpunkte/);
   });
 
   it("Garantie-Aussagen werden bei der Pruefung markiert", async () => {
@@ -115,14 +115,14 @@ describe("Kampagne, Content, Freigabe, Veroeffentlichung", () => {
       lpId = (await q(`select id from landing_pages where asset_id = $1`, [lpAssetId]))[0].id;
     }, true);
     // Ohne Freigabe keine Veroeffentlichung
-    await expect(asUser(db, ownerAuth, () => q(`select publish_landing_page($1)`, [lpId]))).rejects.toThrow(/Keine gueltige Freigabe/);
+    await expect(asUser(db, ownerAuth, () => q(`select publish_landing_page($1)`, [lpId]))).rejects.toThrow(/Keine gültige Freigabe/);
     // Freigabe beantragen und erteilen
     const v1 = (await q(`select active_version_id from content_assets where id = $1`, [lpAssetId]))[0].active_version_id;
     const ap = await asUser(db, ownerAuth, async () => (await q(`select request_approval($1,'landingpage.publish') as id`, [v1]))[0].id, true);
     await asUser(db, ownerAuth, () => q(`select decide_approval($1,'approved','ok')`, [ap]), true);
     // Danach neue Version -> alte Freigabe passt nicht mehr
     await asUser(db, ownerAuth, () => q(`select create_content_version($1,$2)`, [lpAssetId, { ...body, cta: "Jetzt anfragen" }]), true);
-    await expect(asUser(db, ownerAuth, () => q(`select publish_landing_page($1)`, [lpId]))).rejects.toThrow(/Keine gueltige Freigabe/);
+    await expect(asUser(db, ownerAuth, () => q(`select publish_landing_page($1)`, [lpId]))).rejects.toThrow(/Keine gültige Freigabe/);
     // Neue Freigabe fuer neue Version
     const v2 = (await q(`select active_version_id from content_assets where id = $1`, [lpAssetId]))[0].active_version_id;
     const ap2 = await asUser(db, ownerAuth, async () => (await q(`select request_approval($1,'landingpage.publish') as id`, [v2]))[0].id, true);
@@ -136,7 +136,7 @@ describe("Kampagne, Content, Freigabe, Veroeffentlichung", () => {
   });
 
   it("Content-Versionen sind unveraenderlich", async () => {
-    await expect(q(`update content_versions set body = '{}' where asset_id = $1`, [lpAssetId])).rejects.toThrow(/unveraenderlich/);
+    await expect(q(`update content_versions set body = '{}' where asset_id = $1`, [lpAssetId])).rejects.toThrow(/unveränderlich/);
   });
 
   it("Vier-Augen-Prinzip blockiert Selbstfreigabe, wenn aktiviert", async () => {
@@ -273,7 +273,7 @@ describe("Budget und Worker-Runtime", () => {
   });
 
   it("Kostenereignisse sind unveraenderlich", async () => {
-    await expect(q(`update cost_events set amount_micros = 0 where provider_usage_key = $1`, [`req-${run}`])).rejects.toThrow(/unveraenderlich/);
+    await expect(q(`update cost_events set amount_micros = 0 where provider_usage_key = $1`, [`req-${run}`])).rejects.toThrow(/unveränderlich/);
   });
 });
 

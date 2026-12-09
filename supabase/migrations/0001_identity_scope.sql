@@ -21,7 +21,7 @@ end $$;
 create or replace function app.forbid_mutation() returns trigger
 language plpgsql set search_path = '' as $$
 begin
-  raise exception 'Tabelle % ist unveraenderlich (INSERT-only)', tg_table_name
+  raise exception 'Tabelle % ist unveränderlich (INSERT-only)', tg_table_name
     using errcode = '42501';
 end $$;
 
@@ -158,7 +158,7 @@ create table public.company_features (
   foreign key (organization_id, company_id) references public.companies(organization_id, id)
 );
 
--- Einmalige Bootstrap-Codes fuer den ersten Owner (Hash, kein Klartext)
+-- Einmalige Bootstrap-Codes für den ersten Owner (Hash, kein Klartext)
 create table app.bootstrap_tokens (
   id uuid primary key default gen_random_uuid(),
   organization_id uuid not null references public.organizations(id),

@@ -70,7 +70,7 @@ begin
         jsonb_build_object('version', 'wse-pilot-v1', 'confirmed', false,
           'regions', jsonb_build_array('53757'),
           'weights', jsonb_build_object('region',30,'pv_consultation',30,'flat_roof',20,'timeframe',20),
-          'note', 'Zielgebiet (PLZ) und Zeithorizontregel muessen vom zustaendigen Mitarbeiter bestaetigt werden')
+          'note', 'Zielgebiet (PLZ) und Zeithorizontregel müssen vom zustaendigen Mitarbeiter bestaetigt werden')
       when f.key = 'lead.classify' then
         jsonb_build_object('version', 'generic-v1', 'confirmed', false, 'regions', '[]'::jsonb)
       else '{}'::jsonb end
@@ -81,7 +81,7 @@ begin
   end loop;
 end $$;
 
--- Gesperrte Vertriebsfunktionen fuer WSE koennen nur per Migration/Release aktiviert werden
+-- Gesperrte Vertriebsfunktionen für WSE können nur per Migration/Release aktiviert werden
 create or replace function app.guard_locked_features() returns trigger
 language plpgsql set search_path = '' as $$
 begin

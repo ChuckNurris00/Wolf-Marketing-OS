@@ -6,7 +6,7 @@ do $$
 begin
   if not exists (select 1 from vault.secrets where name = 'mso_contact_key') then
     perform vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'mso_contact_key',
-      'Symmetrischer Schluessel fuer Kontaktdaten (Marketing Sales OS)');
+      'Symmetrischer Schluessel für Kontaktdaten (Marketing Sales OS)');
   end if;
 end $$;
 
@@ -73,7 +73,7 @@ begin
   select * into v_tok from app.bootstrap_tokens
    where token_sha256 = encode(extensions.digest(p_token, 'sha256'), 'hex')
    for update;
-  perform app.require(found, 'Code ungueltig');
+  perform app.require(found, 'Code ungültig');
   perform app.require(v_tok.consumed_at is null, 'Code bereits verwendet');
   perform app.require(v_tok.expires_at > now(), 'Code abgelaufen');
   select id into v_owner from public.roles where code = 'owner';
@@ -113,7 +113,7 @@ begin
   select u.id into v_target from public.users u join auth.users au on au.id = u.auth_user_id
    where lower(au.email) = lower(trim(p_email));
   perform app.require(v_target is not null, 'Nutzer muss sich zuerst registrieren');
-  perform app.require(v_target <> v_actor, 'Eigene Rechte koennen nicht geaendert werden');
+  perform app.require(v_target <> v_actor, 'Eigene Rechte können nicht geändert werden');
   select id into v_viewer from public.roles where code = 'viewer';
   insert into public.organization_memberships (organization_id, user_id, role_id, status, invited_by)
   values (v_org, v_target, v_viewer, 'active', v_actor)
@@ -134,7 +134,7 @@ begin
   select organization_id into v_org from public.companies where id = p_company;
   perform app.require(v_org is not null and app.has_company_permission(v_org, p_company, 'company.admin'),
     'Keine Berechtigung');
-  perform app.require(p_user <> v_actor, 'Eigene Rechte koennen nicht entzogen werden');
+  perform app.require(p_user <> v_actor, 'Eigene Rechte können nicht entzogen werden');
   update public.company_memberships set status = 'revoked'
    where organization_id = v_org and company_id = p_company and user_id = p_user;
   perform app.audit(v_org, p_company, 'user', v_actor::text, 'access.revoke', 'user', p_user::text, 'success');
@@ -146,7 +146,7 @@ language plpgsql immutable set search_path = '' as $$
 declare r jsonb := '[]'::jsonb;
 begin
   if p_kind = 'landingpage' then
-    if coalesce(p_body->>'headline','') = '' then r := r || '["Ueberschrift fehlt"]'::jsonb; end if;
+    if coalesce(p_body->>'headline','') = '' then r := r || '["Überschrift fehlt"]'::jsonb; end if;
     if coalesce(p_body->>'cta','') = '' then r := r || '["Handlungsaufforderung (CTA) fehlt"]'::jsonb; end if;
     if coalesce(p_body#>>'{legal,imprint_url}','') = '' and coalesce(p_body#>>'{legal,imprint_text}','') = '' then
       r := r || '["Impressum fehlt"]'::jsonb; end if;
@@ -155,7 +155,7 @@ begin
     if coalesce(p_body#>>'{legal,responsible}','') = '' then
       r := r || '["Verantwortliche Stelle fehlt"]'::jsonb; end if;
   elsif p_kind = 'print' then
-    if coalesce(p_body->>'headline','') = '' then r := r || '["Ueberschrift fehlt"]'::jsonb; end if;
+    if coalesce(p_body->>'headline','') = '' then r := r || '["Überschrift fehlt"]'::jsonb; end if;
     if coalesce(p_body->>'cta','') = '' then r := r || '["CTA fehlt"]'::jsonb; end if;
     if coalesce(p_body#>>'{contact,phone}','') = '' and coalesce(p_body#>>'{contact,email}','') = '' then
       r := r || '["Kontaktangabe fehlt"]'::jsonb; end if;
@@ -165,11 +165,11 @@ begin
   end if;
   -- Offene Platzhalter aus Vorlagen
   if p_body::text ~* '\[[^]]*(ergänzen|bestätigen|ergaenzen|bestaetigen)\]' then
-    r := r || '["Offene Platzhalter [..] muessen ersetzt werden"]'::jsonb;
+    r := r || '["Offene Platzhalter [..] müssen ersetzt werden"]'::jsonb;
   end if;
   -- Verbotene, ungepruefte Versprechen (Pilot: keine Ertrags-/Preisgarantie)
   if p_body::text ~* '(garantiert|garantie|100 ?% ?(ertrag|rendite)|kostenlos[e]? ?anlage)' then
-    r := r || '["Ungepruefte Garantie-/Preisaussage gefunden"]'::jsonb;
+    r := r || '["Ungeprüfte Garantie-/Preisaussage gefunden"]'::jsonb;
   end if;
   return r;
 end $$;
@@ -201,12 +201,12 @@ declare v_user uuid := app.current_user_id(); c public.campaigns; v_asset uuid;
 begin
   select * into c from public.campaigns where id = p_campaign;
   perform app.require(c.id is not null and app.has_company_permission(c.organization_id, c.company_id, 'content.write'),
-    'Keine Berechtigung fuer Content dieser Kampagne');
+    'Keine Berechtigung für Content dieser Kampagne');
   insert into public.content_assets (organization_id, company_id, campaign_id, kind, name)
   values (c.organization_id, c.company_id, c.id, p_kind, p_name) returning id into v_asset;
   perform app.insert_content_version(c.organization_id, c.company_id, v_asset, p_body, 'human', v_user, null);
   if p_kind = 'landingpage' then
-    perform app.require(p_slug ~ '^[a-z0-9-]{3,80}$', 'Ungueltiger Slug (a-z, 0-9, -)');
+    perform app.require(p_slug ~ '^[a-z0-9-]{3,80}$', 'Ungültiger Slug (a-z, 0-9, -)');
     insert into public.landing_pages (organization_id, company_id, campaign_id, asset_id, slug)
     values (c.organization_id, c.company_id, c.id, v_asset, p_slug);
   end if;
@@ -228,7 +228,7 @@ begin
   return v_id;
 end $$;
 
--- Aeltere Version wieder aktiv setzen (neue Version mit gleichem Inhalt -> neue Freigabe noetig)
+-- Ältere Version wieder aktiv setzen (neue Version mit gleichem Inhalt -> neue Freigabe noetig)
 create or replace function public.restore_content_version(p_version uuid)
 returns uuid language plpgsql security definer set search_path = '' as $$
 declare v public.content_versions;
@@ -249,7 +249,7 @@ begin
     'Keine Berechtigung');
   select * into a from public.content_assets where id = v.asset_id;
   perform app.require(a.active_version_id = v.id, 'Nur die aktuelle Version kann zur Freigabe');
-  perform app.require(v.validation_state = 'passed', 'Version hat offene Pruefpunkte');
+  perform app.require(v.validation_state = 'passed', 'Version hat offene Prüfpunkte');
   if p_action_type = 'landingpage.publish' then
     perform app.require(a.kind = 'landingpage', 'Aktion passt nicht zum Asset');
     select 'landingpage:' || lp.domain || '/' || lp.slug into v_target from public.landing_pages lp where lp.asset_id = a.id;
@@ -259,7 +259,7 @@ begin
   else
     perform app.require(false, 'Aktion nicht unterstuetzt');
   end if;
-  -- alte offene Antraege fuer dasselbe Asset werden ersetzt
+  -- alte offene Antraege für dasselbe Asset werden ersetzt
   update public.approvals ap set state = 'revoked'
    from public.content_versions cv
    where ap.content_version_id = cv.id and cv.asset_id = a.id and ap.state = 'pending';
@@ -281,7 +281,7 @@ begin
   perform app.require(ap.id is not null and app.has_company_permission(ap.organization_id, ap.company_id, 'approval.decide'),
     'Keine Freigabeberechtigung');
   perform app.require(ap.state = 'pending', 'Freigabe ist nicht offen');
-  perform app.require(p_decision in ('approved','rejected'), 'Ungueltige Entscheidung');
+  perform app.require(p_decision in ('approved','rejected'), 'Ungültige Entscheidung');
   if ap.expires_at <= now() then
     update public.approvals set state = 'expired' where id = ap.id;
     perform app.require(false, 'Freigabe abgelaufen');
@@ -293,7 +293,7 @@ begin
     perform app.require(false, 'Vier-Augen-Prinzip aktiv: Antragsteller darf nicht selbst freigeben');
   end if;
   select * into v from public.content_versions where id = ap.content_version_id;
-  perform app.require(v.sha256 = ap.payload_digest, 'Inhalt hat sich geaendert');
+  perform app.require(v.sha256 = ap.payload_digest, 'Inhalt hat sich geändert');
   update public.approvals set state = p_decision, decision_by = v_user, decided_at = now(),
     decision_comment = p_comment, self_approved = v_self where id = ap.id;
   update public.content_assets set status = case when p_decision = 'approved' then 'approved' else 'draft' end
@@ -302,7 +302,7 @@ begin
     ap.id::text, 'success', jsonb_build_object('self_approved', v_self, 'digest', ap.payload_digest));
 end $$;
 
--- ---------------------------------------------------------------- Veroeffentlichung
+-- ---------------------------------------------------------------- Veröffentlichung
 create or replace function public.publish_landing_page(p_landing_page uuid)
 returns void language plpgsql security definer set search_path = '' as $$
 declare v_user uuid := app.current_user_id(); lp public.landing_pages; a public.content_assets;
@@ -310,7 +310,7 @@ declare v_user uuid := app.current_user_id(); lp public.landing_pages; a public.
 begin
   select * into lp from public.landing_pages where id = p_landing_page for update;
   perform app.require(lp.id is not null and app.has_company_permission(lp.organization_id, lp.company_id, 'publish.execute'),
-    'Keine Veroeffentlichungsberechtigung');
+    'Keine Veröffentlichungsberechtigung');
   select * into a from public.content_assets where id = lp.asset_id;
   select * into v from public.content_versions where id = a.active_version_id;
   select * into ap from public.approvals
@@ -318,7 +318,7 @@ begin
      and payload_digest = v.sha256 and target_account = 'landingpage:' || lp.domain || '/' || lp.slug
      and expires_at > now()
    order by decided_at desc limit 1 for update;
-  perform app.require(ap.id is not null, 'Keine gueltige Freigabe fuer genau diese Version und dieses Ziel');
+  perform app.require(ap.id is not null, 'Keine gültige Freigabe für genau diese Version und dieses Ziel');
   -- Freigabe bleibt an Version gebunden; Re-Publish derselben Version nutzt dieselbe Freigabe
   update public.approvals set state = 'consumed', consumed_at = now() where id = ap.id;
   update public.landing_pages set status = 'published', published_version_id = v.id,
@@ -426,20 +426,20 @@ begin
     if p_config->'regions' ? plz then
       pts := pts + w_region; reasons := reasons || jsonb_build_object('criterion','region','points',w_region,'text','PLZ ' || plz || ' im Zielgebiet');
     else
-      reasons := reasons || jsonb_build_object('criterion','region','points',0,'text','PLZ ' || plz || ' ausserhalb des Zielgebiets');
+      reasons := reasons || jsonb_build_object('criterion','region','points',0,'text','PLZ ' || plz || ' außerhalb des Zielgebiets');
     end if;
   else missing := missing || '"postal_code"'::jsonb; end if;
 
   if pv in ('ja','nein','nur_info') then
     known := known + w_pv;
-    if pv = 'ja' then pts := pts + w_pv; reasons := reasons || jsonb_build_object('criterion','pv_consultation','points',w_pv,'text','PV-Beratung ausdruecklich gewuenscht');
-    elsif pv = 'nur_info' then pts := pts + w_pv / 2.0; reasons := reasons || jsonb_build_object('criterion','pv_consultation','points',w_pv/2.0,'text','Zunaechst nur Information gewuenscht');
-    else reasons := reasons || jsonb_build_object('criterion','pv_consultation','points',0,'text','Keine Beratung gewuenscht'); end if;
+    if pv = 'ja' then pts := pts + w_pv; reasons := reasons || jsonb_build_object('criterion','pv_consultation','points',w_pv,'text','PV-Beratung ausdrücklich gewünscht');
+    elsif pv = 'nur_info' then pts := pts + w_pv / 2.0; reasons := reasons || jsonb_build_object('criterion','pv_consultation','points',w_pv/2.0,'text','Zunächst nur Information gewünscht');
+    else reasons := reasons || jsonb_build_object('criterion','pv_consultation','points',0,'text','Keine Beratung gewünscht'); end if;
   else missing := missing || '"pv_consultation"'::jsonb; end if;
 
   if roof in ('ja','nein') then
     known := known + w_roof;
-    if roof = 'ja' then pts := pts + w_roof; reasons := reasons || jsonb_build_object('criterion','flat_roof','points',w_roof,'text','Flachdach laut Selbstauskunft (keine technische Pruefung)');
+    if roof = 'ja' then pts := pts + w_roof; reasons := reasons || jsonb_build_object('criterion','flat_roof','points',w_roof,'text','Flachdach laut Selbstauskunft (keine technische Prüfung)');
     else reasons := reasons || jsonb_build_object('criterion','flat_roof','points',0,'text','Kein Flachdach laut Selbstauskunft'); end if;
   else missing := missing || '"flat_roof"'::jsonb; end if;
 
@@ -447,7 +447,7 @@ begin
     known := known + w_time;
     if tf = '0-6' then pts := pts + w_time; reasons := reasons || jsonb_build_object('criterion','timeframe','points',w_time,'text','Umsetzung innerhalb von 6 Monaten');
     elsif tf = '6-12' then pts := pts + w_time / 2.0; reasons := reasons || jsonb_build_object('criterion','timeframe','points',w_time/2.0,'text','Umsetzung in 6-12 Monaten');
-    else reasons := reasons || jsonb_build_object('criterion','timeframe','points',0,'text','Umsetzung spaeter als 12 Monate'); end if;
+    else reasons := reasons || jsonb_build_object('criterion','timeframe','points',0,'text','Umsetzung später als 12 Monate'); end if;
   else missing := missing || '"timeframe"'::jsonb; end if;
 
   v_cov := round(known::numeric / total, 4);
@@ -555,7 +555,7 @@ begin
     'marketing_opt_in', c.marketing_opt_in, 'is_test', c.is_test);
 end $$;
 
--- Manuelle Neubewertung (z.B. nach ergaenzten Daten); neuer unveraenderlicher Snapshot
+-- Manuelle Neubewertung (z.B. nach ergaenzten Daten); neuer unveränderlicher Snapshot
 create or replace function public.rescore_lead(p_lead uuid, p_updates jsonb default '{}'::jsonb)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare v_user uuid := app.current_user_id(); l public.leads; v_cfg jsonb; v_req jsonb; v_score jsonb;
@@ -563,7 +563,7 @@ begin
   select * into l from public.leads where id = p_lead for update;
   perform app.require(l.id is not null and app.has_company_permission(l.organization_id, l.company_id, 'lead.write'),
     'Keine Berechtigung');
-  perform app.require(app.feature_enabled(l.company_id, 'lead.classify'), 'Leadklassifizierung ist fuer diese Firma deaktiviert');
+  perform app.require(app.feature_enabled(l.company_id, 'lead.classify'), 'Leadklassifizierung ist für diese Firma deaktiviert');
   v_req := l.request || jsonb_strip_nulls(jsonb_build_object(
     'postal_code', nullif(p_updates->>'postal_code',''), 'pv_consultation', nullif(p_updates->>'pv_consultation',''),
     'flat_roof', nullif(p_updates->>'flat_roof',''), 'timeframe', nullif(p_updates->>'timeframe','')));
@@ -588,8 +588,8 @@ declare v_user uuid := app.current_user_id(); v_org uuid; v_id uuid;
 begin
   select organization_id into v_org from public.companies where id = p_company;
   perform app.require(v_org is not null and app.has_company_permission(v_org, p_company, 'budget.write'),
-    'Keine Berechtigung fuer Kosten');
-  perform app.require(p_state in ('estimated','accrued','confirmed','reversed'), 'Ungueltiger Kostenstatus');
+    'Keine Berechtigung für Kosten');
+  perform app.require(p_state in ('estimated','accrued','confirmed','reversed'), 'Ungültiger Kostenstatus');
   insert into public.cost_events (organization_id, company_id, campaign_id, provider, provider_usage_key, category,
     amount_micros, state, description, evidence_url, recorded_by)
   values (v_org, p_company, p_campaign, p_provider, p_usage_key, p_category, p_amount_micros, p_state,
@@ -637,8 +637,8 @@ begin
   select * into c from public.campaigns where id = p_campaign;
   perform app.require(c.id is not null and app.has_company_permission(c.organization_id, c.company_id, 'content.write'),
     'Keine Berechtigung');
-  perform app.require(app.feature_enabled(c.company_id, 'ai.assist'), 'KI-Unterstuetzung ist fuer diese Firma deaktiviert');
-  perform app.require(p_estimated_micros > 0, 'Kostenschaetzung fehlt');
+  perform app.require(app.feature_enabled(c.company_id, 'ai.assist'), 'KI-Unterstützung ist für diese Firma deaktiviert');
+  perform app.require(p_estimated_micros > 0, 'Kostenschätzung fehlt');
   -- Passendes hartes KI-Budget (Kampagne vor Firma)
   select * into v_budget from public.budgets b
    where b.company_id = c.company_id and b.category in ('ai','total') and now() >= b.period_start and now() < b.period_end
@@ -648,7 +648,7 @@ begin
   v_use := app.budget_usage(v_budget.id);
   if v_budget.mode = 'hard' then
     perform app.require((v_use->>'spent')::bigint + (v_use->>'reserved')::bigint + p_estimated_micros <= v_budget.limit_micros,
-      'Budgetgrenze wuerde ueberschritten');
+      'Budgetgrenze würde überschritten');
   end if;
   v_key := coalesce(p_logical_key, p_kind || ':' || gen_random_uuid()::text);
   insert into app.jobs (organization_id, company_id, campaign_id, requester_id, kind, goal, input, policy_snapshot, logical_key)
@@ -756,7 +756,7 @@ begin
       provider_usage_key, category, amount_micros, state, description, original_amount, original_currency, fx_rate, fx_source)
     values (j.organization_id, j.company_id, j.campaign_id, v_res.id, j.id, coalesce(p_usage->>'provider','unknown'),
       coalesce(p_usage->>'request_id', 'job:' || j.id::text || ':' || j.attempts), 'ai', v_cost, 'accrued',
-      'KI-Auftrag ' || j.kind || ' (' || coalesce(p_usage->>'model','?') || ', geschaetzt aus Tokenverbrauch)',
+      'KI-Auftrag ' || j.kind || ' (' || coalesce(p_usage->>'model','?') || ', geschätzt aus Tokenverbrauch)',
       (p_usage->>'original_amount')::numeric, p_usage->>'original_currency', (p_usage->>'fx_rate')::numeric, p_usage->>'fx_source')
     on conflict (company_id, provider, provider_usage_key) do nothing;
   end if;
@@ -838,7 +838,7 @@ begin
     'cost_estimated_micros', v_est,
     'cost_per_lead_micros', case when v_leads > 0 and v_cost > 0 then v_cost / v_leads else null end,
     'revenue', null,
-    'revenue_note', 'Umsatz noch nicht verfuegbar: kaufmaennisches OS nicht angebunden');
+    'revenue_note', 'Umsatz noch nicht verfügbar: kaufmännisches OS nicht angebunden');
   return r;
 end $$;
 
