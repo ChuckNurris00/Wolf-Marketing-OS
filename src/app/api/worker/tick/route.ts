@@ -13,6 +13,9 @@ export async function POST(req: NextRequest) {
   const ok = workerSecret.length >= 32 && given.length === workerSecret.length &&
     timingSafeEqual(Buffer.from(given), Buffer.from(workerSecret));
   if (!ok) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  if (!serverEnv().serviceKey) {
+    return NextResponse.json({ error: "worker_not_configured", hint: "SUPABASE_SECRET_KEY in Vercel setzen" }, { status: 503 });
+  }
   const results = await drain(createWorkerClient(), {
     workerId: `vercel-${process.env.VERCEL_REGION ?? "local"}`,
     anthropicKey,
