@@ -459,7 +459,8 @@ $$;
 
 -- Admin: Verbindung anlegen. Gibt Secrets einmalig zurück; gespeichert wird nur Vault-Referenz bzw. Hash.
 create or replace function public.create_event_connection(p_company uuid, p_label text, p_mode text,
-  p_outbound_url text default null, p_remote_base_url text default null, p_remote_token text default null)
+  p_outbound_url text default null, p_remote_base_url text default null, p_remote_token text default null,
+  p_outbound_secret text default null)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare v_org uuid; v_user uuid := app.current_user_id(); v_id uuid := gen_random_uuid();
   v_in text := encode(extensions.gen_random_bytes(32), 'hex'); v_pull text := 'mso_' || encode(extensions.gen_random_bytes(24), 'hex');
@@ -473,10 +474,15 @@ begin
     v_tok_name := 'mso_conn_remote_' || v_id::text;
     perform vault.create_secret(p_remote_token, v_tok_name, 'Bearer Gegenseite ' || v_id::text);
   end if;
+  -- Eigenes Signatur-Secret der Gegenseite für ausgehende Webhooks; sonst wird das eigene Eingangs-Secret verwendet
+  if coalesce(p_outbound_secret,'') <> '' then
+    perform vault.create_secret(p_outbound_secret, 'mso_conn_out_' || v_id::text, 'Webhook-Secret Gegenseite ' || v_id::text);
+  end if;
   insert into public.event_connections (id, organization_id, company_id, label, mode, inbound_secret_name, outbound_url,
     outbound_secret_name, remote_base_url, remote_token_name, pull_token_sha256, created_by)
   values (v_id, v_org, p_company, p_label, p_mode, 'mso_conn_in_' || v_id::text, nullif(p_outbound_url,''),
-    'mso_conn_in_' || v_id::text, nullif(rtrim(p_remote_base_url, '/'),''), v_tok_name,
+    case when coalesce(p_outbound_secret,'') <> '' then 'mso_conn_out_' || v_id::text else 'mso_conn_in_' || v_id::text end,
+    nullif(rtrim(p_remote_base_url, '/'),''), v_tok_name,
     encode(extensions.digest(v_pull, 'sha256'), 'hex'), v_user);
   perform app.audit(v_org, p_company, 'user', v_user::text, 'integration.connection.create', 'event_connection', v_id::text,
     'success', jsonb_build_object('mode', p_mode, 'label', p_label));
@@ -549,10 +555,10 @@ end $$;
 
 revoke all on function public.request_quote(uuid,text), public.integration_connection(uuid), public.integration_ingest(uuid,jsonb,text),
   public.integration_pull(text,bigint,int), public.integration_pending(uuid,int), public.integration_ack(uuid,bigint,text,text),
-  public.integration_live_connections(), public.create_event_connection(uuid,text,text,text,text,text),
+  public.integration_live_connections(), public.create_event_connection(uuid,text,text,text,text,text,text),
   public.set_event_connection_status(uuid,text), public.simulate_commercial_event(uuid,text,numeric),
   public.create_test_opportunity(uuid,text) from public, anon, authenticated;
-grant execute on function public.request_quote(uuid,text), public.create_event_connection(uuid,text,text,text,text,text),
+grant execute on function public.request_quote(uuid,text), public.create_event_connection(uuid,text,text,text,text,text,text),
   public.set_event_connection_status(uuid,text), public.simulate_commercial_event(uuid,text,numeric),
   public.create_test_opportunity(uuid,text) to authenticated;
 grant execute on function public.integration_connection(uuid), public.integration_ingest(uuid,jsonb,text),

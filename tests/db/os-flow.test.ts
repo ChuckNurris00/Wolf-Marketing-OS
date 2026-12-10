@@ -352,6 +352,25 @@ describe("Datenschutz", () => {
   });
 });
 
+describe("Datenexport und Live-Verbindung", () => {
+  it("Firmenexport nur für Admins; Live-Verbindung nutzt eigenes Secret der Gegenseite", async () => {
+    const exp = await asUser(db, ownerAuth, async () => (await one(`select export_company_data($1) as e`, [wse])).e, true);
+    expect(exp.format).toBe("mso-export-1");
+    expect(exp.company.id).toBe(wse);
+    expect(JSON.stringify(exp.contacts)).not.toContain("ciphertext");
+    await expect(asUser(db, mmAuth, () => q(`select export_company_data($1)`, [wse]))).rejects.toThrow(/Keine Berechtigung/);
+    const c = await asUser(db, ownerAuth, async () => (await one(
+      `select create_event_connection($1,$2,'live','https://kos.example/webhooks/v1/x/events','https://kos.example','kos-token','kos-secret') as c`,
+      [wse, `Live ${run}`])).c, true);
+    const det = await asService(db, async () => (await one(`select integration_connection($1) as c`, [c.connection_id])).c);
+    expect(det).toMatchObject({ mode: "live", outbound_secret: "kos-secret", remote_token: "kos-token", remote_base_url: "https://kos.example" });
+    expect(det.inbound_secret).toBe(c.webhook_secret);
+    const live = await asService(db, async () => (await one(`select integration_live_connections() as l`)).l);
+    expect(live).toContain(c.connection_id);
+    await asUser(db, ownerAuth, () => q(`select set_event_connection_status($1,'paused')`, [c.connection_id]), true);
+  });
+});
+
 describe("Mandantentrennung der neuen Bereiche", () => {
   it("Marketing-Manager der WSE sieht nichts vom Mietservice; Fremdorganisation sieht nichts", async () => {
     await q(`insert into knowledge_items (organization_id, company_id, category, title, body, fact_status, source_kind) values ($1,$2,'sonstiges',$3,'x','human_input','manual')`,
