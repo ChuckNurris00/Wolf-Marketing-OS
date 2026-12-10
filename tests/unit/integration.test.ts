@@ -59,7 +59,7 @@ describe("Sync Live-Verbindung", () => {
     const f = (async (url: string, init?: RequestInit) => {
       seen.push({ url, init });
       if (url.includes("/api/v1/events")) {
-        const first = url.endsWith("after=5");
+        const first = url.includes("after=5&");
         return new Response(JSON.stringify({ events: first ? [{ id: "k1" }] : [], nextCursor: first ? 9 : 9 }), { status: 200 });
       }
       return new Response("{}", { status: 202 });

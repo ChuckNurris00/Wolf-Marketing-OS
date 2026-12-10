@@ -47,7 +47,7 @@ export async function syncConnection(db: SupabaseClient, connectionId: string, f
     let cursor = c.remote_cursor ?? "0";
     for (let page = 0; page < 10; page++) {
       try {
-        const res = await f(`${c.remote_base_url}/api/v1/events?after=${encodeURIComponent(cursor)}`, {
+        const res = await f(`${c.remote_base_url}/api/v1/events?after=${encodeURIComponent(cursor)}&format=contract`, {
           headers: { Authorization: `Bearer ${c.remote_token}` }, signal: AbortSignal.timeout(10_000),
         });
         if (!res.ok) throw new Error(`pull_http_${res.status}`);
