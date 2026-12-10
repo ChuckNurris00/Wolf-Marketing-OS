@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Kaufmaennisches OS ist eine eigene App mit eigener Lint-Konfiguration
+    "kos/**",
   ]),
 ]);
 
