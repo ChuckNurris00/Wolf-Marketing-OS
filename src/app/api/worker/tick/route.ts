@@ -3,6 +3,7 @@ import { timingSafeEqual } from "node:crypto";
 import { createWorkerClient } from "@/lib/supabase/server";
 import { serverEnv } from "@/lib/env";
 import { drain } from "@/lib/worker/core";
+import { syncAll } from "@/lib/integration/sync";
 
 export const maxDuration = 60;
 
@@ -16,10 +17,13 @@ export async function POST(req: NextRequest) {
   if (!serverEnv().serviceKey) {
     return NextResponse.json({ error: "worker_not_configured", hint: "SUPABASE_SECRET_KEY in Vercel setzen" }, { status: 503 });
   }
-  const results = await drain(createWorkerClient(), {
+  const db = createWorkerClient();
+  const results = await drain(db, {
     workerId: `vercel-${process.env.VERCEL_REGION ?? "local"}`,
     anthropicKey,
     model: anthropicModel,
   });
-  return NextResponse.json({ processed: results.length, results });
+  // Live-Verbindungen zum Kaufmännischen OS (nur wenn mode=live und Ziel konfiguriert)
+  const sync = await syncAll(db).catch((e) => [{ error: String(e) }]);
+  return NextResponse.json({ processed: results.length, results, sync });
 }

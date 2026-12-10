@@ -1,5 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { draftCopy, mergeDraft, ModelUnavailableError } from "@/lib/ai/gateway";
+import { planCommand, runAgent } from "@/lib/ai/agents";
+import { runDeterministic } from "./deterministic";
 
 type ClaimedJob = {
   id: string;
@@ -38,6 +40,29 @@ export async function runOnce(db: SupabaseClient, cfg: WorkerConfig): Promise<{ 
         p_job: j.id, p_lease_token: j.lease_token, p_worker: cfg.workerId,
         p_output: { body, summary: `Entwurf erstellt (${draft.review_notes.length} Prüfhinweise)`, review_notes: draft.review_notes },
         p_usage: usage,
+      });
+      if (cErr) throw new Error(cErr.message);
+      return { processed: true, jobId: j.id, state: (data as { ok: boolean }).ok ? "succeeded" : "lease_lost" };
+    }
+    if (j.kind === "command.plan" || j.kind === "agent.task" || j.kind === "task.deterministic") {
+      const { data: ctx, error: ctxErr } = await db.rpc("worker_job_context", { p_job: j.id });
+      if (ctxErr) throw new ModelUnavailableError(`Kontext nicht ladbar: ${ctxErr.message}`, true);
+      const c = ctx as Record<string, unknown>;
+      let output: Record<string, unknown>;
+      let usage: Record<string, unknown> = { provider: "system", model: "deterministic", cost_micros: 0 };
+      if (j.kind === "command.plan") {
+        const r = await planCommand(cfg.anthropicKey, cfg.model, c);
+        output = r.parsed as unknown as Record<string, unknown>;
+        usage = r.usage;
+      } else if (j.kind === "agent.task") {
+        const r = await runAgent(cfg.anthropicKey, cfg.model, c);
+        output = r.parsed as unknown as Record<string, unknown>;
+        usage = r.usage;
+      } else {
+        output = await runDeterministic(db, c);
+      }
+      const { data, error: cErr } = await db.rpc("worker_complete_job", {
+        p_job: j.id, p_lease_token: j.lease_token, p_worker: cfg.workerId, p_output: output, p_usage: usage,
       });
       if (cErr) throw new Error(cErr.message);
       return { processed: true, jobId: j.id, state: (data as { ok: boolean }).ok ? "succeeded" : "lease_lost" };
