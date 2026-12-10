@@ -55,3 +55,32 @@ begin
 end $$;
 revoke all on function public.export_company_data(uuid) from public, anon;
 grant execute on function public.export_company_data(uuid) to authenticated;
+
+-- Autonomieregeln: Änderung nur über RPC mit Versionierung und Audit; Rechte prüft die DB.
+create or replace function public.set_policy_rule(p_company uuid, p_scope_kind text, p_scope_ref text, p_autonomy int,
+  p_budget_mode text default 'advisory', p_note text default null, p_enabled boolean default true)
+returns uuid language plpgsql security definer set search_path = '' as $$
+declare v_org uuid; v_id uuid; v_old public.policy_rules;
+begin
+  select organization_id into v_org from public.companies where id = p_company;
+  perform app.require(v_org is not null and app.has_company_permission(v_org, p_company, 'policy.admin'), 'Keine Berechtigung');
+  perform app.require(p_autonomy between 1 and 4, 'Ungültige Autonomiestufe');
+  perform app.require(p_scope_kind in ('company','department','channel','campaign','process','risk_class'), 'Ungültiger Geltungsbereich');
+  perform app.require(p_budget_mode in ('advisory','autonomous'), 'Ungültiger Budgetmodus');
+  select * into v_old from public.policy_rules where company_id = p_company and scope_kind = p_scope_kind and scope_ref = coalesce(nullif(trim(p_scope_ref),''),'*');
+  if v_old.id is null then
+    insert into public.policy_rules (organization_id, company_id, scope_kind, scope_ref, autonomy, budget_mode, note, enabled, created_by)
+    values (v_org, p_company, p_scope_kind, coalesce(nullif(trim(p_scope_ref),''),'*'), p_autonomy, p_budget_mode, p_note, p_enabled, app.current_user_id())
+    returning id into v_id;
+  else
+    update public.policy_rules set autonomy = p_autonomy, budget_mode = p_budget_mode, note = coalesce(p_note, note),
+      enabled = p_enabled, version = version + 1 where id = v_old.id returning id into v_id;
+  end if;
+  perform app.audit(v_org, p_company, 'user', app.current_user_id()::text, 'policy.rule.set', 'policy_rule', v_id::text, 'success',
+    jsonb_build_object('scope_kind', p_scope_kind, 'scope_ref', p_scope_ref, 'autonomy', p_autonomy, 'budget_mode', p_budget_mode,
+      'enabled', p_enabled, 'previous', case when v_old.id is null then null else jsonb_build_object('autonomy', v_old.autonomy,
+      'budget_mode', v_old.budget_mode, 'enabled', v_old.enabled, 'version', v_old.version) end));
+  return v_id;
+end $$;
+revoke all on function public.set_policy_rule(uuid,text,text,int,text,text,boolean) from public, anon;
+grant execute on function public.set_policy_rule(uuid,text,text,int,text,text,boolean) to authenticated;

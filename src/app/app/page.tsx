@@ -2,7 +2,8 @@ import Link from "next/link";
 import { requireCompany } from "@/lib/context";
 import { createClient } from "@/lib/supabase/server";
 import { Badge, Card, Empty, LinkButton, PageHeader, Stat, Table, td } from "@/components/ui";
-import { CAMPAIGN_STATUS, PRIORITY, dt, eur, JOB_STATE } from "@/lib/format";
+import { CAMPAIGN_STATUS, PRIORITY, dt, eur, JOB_STATE, TASK_STATUS, taskTone } from "@/lib/format";
+import { ControllingKpis, type Overview } from "@/components/controlling-kpis";
 
 export const metadata = { title: "Command Center" };
 
@@ -12,7 +13,9 @@ export default async function CommandCenter() {
   const cid = ctx.company.id;
   const can = (p: string) => ctx.permissions.has(p);
 
-  const [campaigns, approvals, leads, jobs, budgets] = await Promise.all([
+  const today = new Date().toISOString().slice(0, 10);
+  const from30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  const [campaigns, approvals, leads, jobs, budgets, overview, tasks] = await Promise.all([
     supabase.from("campaigns").select("id, name, status, created_at").eq("company_id", cid).order("created_at", { ascending: false }).limit(5),
     supabase.from("approvals").select("id, action_type, target_account, created_at").eq("company_id", cid).eq("state", "pending").order("created_at"),
     can("lead.read")
@@ -20,7 +23,10 @@ export default async function CommandCenter() {
       : Promise.resolve({ data: null }),
     supabase.rpc("list_jobs", { p_company: cid, p_campaign: null }),
     can("budget.read") ? supabase.rpc("budget_overview", { p_company: cid }) : Promise.resolve({ data: null }),
+    can("report.read") || can("budget.read") ? supabase.rpc("controlling_overview", { p_company: cid, p_from: from30, p_to: today }) : Promise.resolve({ data: null }),
+    supabase.from("tasks").select("id, title, status, kind").eq("company_id", cid).in("status", ["approval_pending", "blocked", "failed", "rework"]).order("priority").limit(8),
   ]);
+  const taskRows = (tasks.data ?? []) as { id: string; title: string; status: string; kind: string }[];
 
   const leadRows = (leads.data ?? []) as unknown as { id: string; status: string; priority: string; created_at: string; is_test: boolean; contacts: { display_name: string } | null }[];
   const openLeads = leadRows.filter((l) => l.status === "new").length;
@@ -44,6 +50,13 @@ export default async function CommandCenter() {
           note={limit ? `von ${eur(limit)} (Summe aller Budgets)` : "Budget unter Controlling anlegen"} />
       </div>
 
+      {overview.data && (
+        <div className="mb-6">
+          <div className="mb-2 flex items-center justify-between"><h2 className="text-[15px] font-semibold">Kennzahlen letzte 30 Tage</h2><Link href="/app/costs" className="text-[13.5px] text-info underline">Controlling</Link></div>
+          <ControllingKpis o={overview.data as Overview} compact />
+        </div>
+      )}
+
       {ctx.features["lead.classify"]?.enabled && leadCfg?.config?.confirmed !== true && (
         <div className="mb-6 rounded-[10px] border border-warn/30 bg-warn-soft px-4 py-3 text-[14px] text-warn">
           Die Lead-Bewertungsregel (Zielgebiet/PLZ, Zeithorizont) ist noch nicht von einem zuständigen Mitarbeiter bestätigt.{" "}
@@ -52,6 +65,19 @@ export default async function CommandCenter() {
       )}
 
       <div className="grid gap-5 lg:grid-cols-2">
+        <Card title="Aufträge, die Sie brauchen" actions={<LinkButton href="/app/command" variant="primary">KI-Kommandozentrale</LinkButton>}>
+          {taskRows.length ? (
+            <ul className="divide-y divide-line">
+              {taskRows.map((t) => (
+                <li key={t.id} className="flex items-center justify-between gap-3 py-2.5">
+                  <Link href={`/app/tasks/${t.id}`} className="font-medium text-info underline">{t.title}</Link>
+                  <Badge tone={taskTone(t.status)}>{TASK_STATUS[t.status]}</Badge>
+                </li>
+              ))}
+            </ul>
+          ) : <Empty title="Nichts wartet auf Sie">Neue Aufgaben in natürlicher Sprache über die KI-Kommandozentrale.</Empty>}
+        </Card>
+
         <Card title="Nächste Entscheidungen">
           {approvals.data?.length ? (
             <ul className="divide-y divide-line">
@@ -114,7 +140,7 @@ export default async function CommandCenter() {
             <li className="flex justify-between"><span>KI-Unterstützung</span>
               <Badge tone={ctx.features["ai.assist"]?.enabled ? "info" : "neutral"}>{ctx.features["ai.assist"]?.enabled ? "aktiviert, Budget nötig" : "deaktiviert"}</Badge></li>
           </ul>
-          <p className="mt-3 text-[12.5px] text-muted">Umsatz wird erst angezeigt, wenn das kaufmännische OS angebunden ist.</p>
+          <p className="mt-3 text-[12.5px] text-muted">Umsatz, Auftragsvolumen und Deckungsbeitrag kommen ausschließlich aus dem Kaufmännischen OS; solange es nicht live angebunden ist, stehen sie als „Daten fehlen“.</p>
         </Card>
       </div>
     </>

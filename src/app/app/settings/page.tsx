@@ -36,7 +36,7 @@ export default async function Settings() {
   const legal = (profile?.legal_notice ?? {}) as Record<string, string>;
   return (
     <>
-      <PageHeader title="Einstellungen" sub={ctx.company.name} />
+      <PageHeader title="Einstellungen" sub={ctx.company.name} actions={<><a href="/app/settings/autonomy" className="rounded-lg border border-line px-3.5 py-2 text-[14px] font-medium">Autonomie & Budgetmodus</a><a href={`/api/export/${ctx.company.id}`} className="rounded-lg border border-line px-3.5 py-2 text-[14px] font-medium">Datenexport</a></>} />
       {!admin && <Notice tone="info">Sie können Einstellungen ansehen, aber nicht ändern (Recht „Firma verwalten“ fehlt).</Notice>}
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         <Card title={`Unternehmensprofil (Version ${profile?.version ?? "–"})`}>

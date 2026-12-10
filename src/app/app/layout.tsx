@@ -12,8 +12,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (!ctx.companies.length) redirect("/setup");
   return (
     <div className="flex min-h-screen">
-      <aside className="no-print sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-night p-4 text-white md:flex">
-        <div className="mb-5 px-2">
+      <aside className="no-print sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto bg-night p-4 text-white md:flex">
+        <div className="mb-4 px-2">
           <div className="text-[12px] uppercase tracking-wider text-mint">Marketing & Sales OS</div>
           <div className="mt-0.5 text-[13px] text-[#9fb0c6]">Pilotbetrieb</div>
         </div>
@@ -34,7 +34,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="no-print flex items-center justify-between gap-3 border-b border-line bg-panel px-4 py-2 md:hidden">
-          <span className="font-semibold">Marketing & Sales OS</span>
+          <details className="relative">
+            <summary className="cursor-pointer list-none font-semibold">☰ Marketing & Sales OS</summary>
+            <div className="absolute left-0 z-20 mt-2 w-72 rounded-lg bg-night p-3 shadow-lg"><Nav /></div>
+          </details>
           <form action={switchCompany} className="flex gap-2">
             <select name="company_id" defaultValue={ctx.company?.id} className="rounded-lg border border-line px-2 py-1 text-[14px]">
               {ctx.companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
