@@ -1,3 +1,7 @@
+# Status
+
+Der aktuelle Stand steht in [PROJECT_STATUS.md](PROJECT_STATUS.md). Diese Datei beschreibt den Stand nach M1 (09.12.2026) und bleibt als Historie erhalten.
+
 # Projektstatus Marketing & Sales OS (Stand 09.12.2026)
 
 ## Live
